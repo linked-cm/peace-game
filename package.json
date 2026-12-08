@@ -17,6 +17,7 @@
   "types": "lib/esm/index.d.ts",
   "files": [
     "lib",
+    "src",
     "README.md",
     "LICENSE"
   ],
