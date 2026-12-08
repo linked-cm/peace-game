@@ -1,7 +1,0 @@
-import './shapes/index.js';
-export * from './package.js';
-export { Alliance, CheckIn, CheckOut, Invite, Mentorship, Mission, Opportunity, RSVP, } from './shapes/irlcgShapes.js';
-export { Action } from './shapes/Action.js';
-export { ActionPlan } from './shapes/ActionPlan.js';
-export { Event } from './shapes/Event.js';
-export { Team } from './shapes/Team.js';
