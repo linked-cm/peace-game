@@ -1,0 +1,105 @@
+{
+  "name": "@linked.cm/peace-game",
+  "version": "0.4.0",
+  "description": "Peace Game participation shapes, scores, medals, meetings, and screens.",
+  "license": "MIT",
+  "type": "module",
+  "linked": {
+    "kind": "library"
+  },
+  "linkedOntologies": {
+    "irlcg": {
+      "namespace": "https://linked.cm/ont/irlcg/"
+    }
+  },
+  "main": "lib/esm/index.js",
+  "module": "lib/esm/index.js",
+  "types": "lib/esm/index.d.ts",
+  "files": [
+    "lib",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "./lib/esm/package.js",
+    "./lib/esm/ontology.js",
+    "./lib/esm/shapes.js",
+    "./lib/esm/ontologies/irlcg.register.js",
+    "./lib/esm/shapes/*",
+    "./lib/esm/shapes/**/*.js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./lib/esm/index.d.ts",
+      "import": "./lib/esm/index.js"
+    },
+    "./backend": {
+      "development": "./src/backend.ts",
+      "default": "./lib/esm/backend.js"
+    },
+    "./shapes": {
+      "types": "./lib/esm/shapes.d.ts",
+      "import": "./lib/esm/shapes.js"
+    },
+    "./shapes/index": {
+      "types": "./lib/esm/shapes/index.d.ts",
+      "import": "./lib/esm/shapes/index.js"
+    },
+    "./package": {
+      "types": "./lib/esm/package.d.ts",
+      "import": "./lib/esm/package.js"
+    },
+    "./*": {
+      "types": "./lib/esm/*.d.ts",
+      "development": "./src/*.ts",
+      "import": "./lib/esm/*.js"
+    }
+  },
+  "scripts": {
+    "build": "npm exec linked build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --config vitest.config.ts"
+  },
+  "dependencies": {
+    "@_linked/auth": "^3.22.0",
+    "@_linked/core": "^2.47.0",
+    "@_linked/primitives": "^1.10.0",
+    "@_linked/react": "^2.1.0",
+    "@_linked/schema": "^1.9.2",
+    "@_linked/server-utils": "^1.17.0",
+    "@_linked/sioc": "^1.6.2",
+    "@_linked/xsd": "^1.4.4",
+    "@capacitor/camera": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@linked.cm/profile": "^1.0.0",
+    "@tolgee/react": "^5.16.2",
+    "formidable": "^3.5.4",
+    "react-confetti": "^6.4.0"
+  },
+  "devDependencies": {
+    "@_linked/cli": "^1.61.0",
+    "@changesets/changelog-github": "^1.0.0",
+    "@changesets/cli": "^3.0.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^20.12.7",
+    "happy-dom": "^15.11.7",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "typescript": "^5.9.2",
+    "vitest": "^2.1.9"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0 || ^19.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/linked-cm/peace-game.git"
+  },
+  "packageManager": "npm@12.2.0",
+  "author": {
+    "name": "Linked Community",
+    "url": "https://linked.cm"
+  }
+}
