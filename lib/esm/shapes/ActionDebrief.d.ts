@@ -1,0 +1,41 @@
+import { UserAccountData } from '@_linked/auth/types/auth';
+import { Thing } from '@_linked/schema/shapes/Thing';
+import { UserAccount } from '@_linked/sioc/shapes/UserAccount';
+import { QResult } from '@_linked/core/queries/SelectQuery';
+import { Team } from './Team.js';
+import { Action } from './Action.js';
+import { Event } from './Event.js';
+export type ActionDebriefResult = QResult<ActionDebrief, {
+    creator: UserAccountData;
+    team: QResult<Team>;
+    action: QResult<Action>;
+    event?: QResult<Event>;
+    debriefplanGrowingEdge: string;
+    debriefactionsTaken: string;
+    debriefDescription: string;
+    debriefLearnings: string;
+    debriefProblems: string;
+}>;
+export declare class ActionDebrief extends Thing {
+    static targetClass: import("@_linked/core/utils/NodeReference.js").NodeReferenceValue;
+    get creator(): UserAccount;
+    get team(): Team;
+    get action(): Action;
+    get event(): Event;
+    get debriefplanGrowingEdge(): string;
+    get debriefactionsTaken(): string;
+    get debriefDescription(): string;
+    get debriefLearnings(): string;
+    get debriefProblems(): string;
+    static loadActionDebrief(action: QResult<Action>): Promise<any>;
+    static getAllOf(creator: UserAccountData): Promise<ActionDebriefResult[]>;
+    static cleanupAction(accounts: UserAccountData[], selectedAccount: UserAccountData, scoreFn: (item: ActionDebriefResult) => number): Promise<void>;
+    get name(): any;
+    get alternateName(): any;
+    get description(): any;
+    get disambiguatingDescription(): any;
+    get identifier(): any;
+    get image(): any;
+    get url(): any;
+    get additionalType(): any;
+}

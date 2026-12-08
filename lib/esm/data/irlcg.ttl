@@ -1,0 +1,604 @@
+@prefix irlcg: <https://linked.cm/ont/irlcg/> .
+@prefix schema: <http://schema.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+irlcg:
+    a owl:Ontology ;
+    dcterms:title "irlcg"@en ;
+    dcterms:description "Participation shapes, scores, medals, meetings, and screens for this app."@en .
+
+# Classes: every class a shape targets (and the exported classes no shape uses yet), with
+# rdfs:subClassOf = the class of the shape it extends.
+
+irlcg:Action
+    a owl:Class ;
+    rdfs:subClassOf schema:Thing ;
+    rdfs:comment "A game topic representing a theme or category for actions. Also called \"Action\". Represents topics with score configurations, categories, and action template relationships. (action, step, task)"@en .
+
+irlcg:ActionDebrief
+    a owl:Class ;
+    rdfs:subClassOf schema:Thing ;
+    rdfs:comment "Player reflection capturing lessons learned, challenges faced, and personal growth areas from game activities (debrief, reflection, review, assessment)"@en .
+
+irlcg:ActionOption
+    a owl:Class ;
+    rdfs:subClassOf schema:Thing ;
+    rdfs:comment "A template defining specific action options players can choose from. Represents action details with time estimates, costs, materials, resources, and action values. (template, option, choice)"@en .
+
+irlcg:ActionPlan
+    a owl:Class ;
+    rdfs:subClassOf schema:Thing ;
+    rdfs:comment "Player's planned actions for an action including goals, growing edge, schedule, and intended outcomes (plan, strategy, intentions, commitment)"@en .
+
+irlcg:ActionSubmission
+    a owl:Class ;
+    rdfs:subClassOf schema:PlayAction ;
+    rdfs:comment "A player's submission of points for completing a specific action within a topic/action. Has quantity of actions, the team, and action template (using the 'object' property) relationships. (submission, score, entry)"@en .
+
+irlcg:ActionTemplate
+    a owl:Class ;
+    rdfs:subClassOf schema:Thing ;
+    rdfs:comment "A template defining specific action options players can choose from. Represents action details with time estimates, costs, materials, resources, and action values. (template, option, choice)"@en .
+
+irlcg:ActionTotal
+    a owl:Class ;
+    rdfs:comment "A player's total count of actions for a topic & team. Links to UserAccount, not the Player itself. Has team relationships, medal achievements and optional uploaded images for this topic. (score, points, achievement)"@en .
+
+irlcg:Alliance
+    a owl:Class ;
+    rdfs:comment "Portable base profile for a consensual reified alliance between participants."@en .
+
+irlcg:AudioHistory
+    a owl:Class ;
+    rdfs:subClassOf schema:Thing ;
+    rdfs:comment "A user-scoped audio playback history record containing resume state and heard-track flags for one action/program/language combination."@en .
+
+irlcg:Block
+    a owl:Class ;
+    rdfs:subClassOf schema:Place ;
+    rdfs:comment "A city block or neighborhood subdivision. Represents urban areas with containment relationships to neighborhoods and place properties. (block, district, area)"@en .
+
+irlcg:CheckIn
+    a owl:Class ;
+    rdfs:subClassOf schema:Action ;
+    rdfs:comment "Portable raw arrival observation. It never creates credited time or impact by itself."@en .
+
+irlcg:CheckOut
+    a owl:Class ;
+    rdfs:subClassOf schema:Action ;
+    rdfs:comment "Portable raw departure observation. It never creates credited time or impact by itself."@en .
+
+irlcg:Event
+    a owl:Class ;
+    rdfs:subClassOf schema:Event ;
+    rdfs:comment "A unique kind of team created for specific events with start and end dates. Represents event-based teams with attendance tracking and time-bound participation. (event, event team)"@en .
+
+irlcg:EventTeam
+    a owl:Class ;
+    rdfs:subClassOf irlcg:Team ;
+    rdfs:comment "A unique kind of team created for specific events with start and end dates. Represents event-based teams with attendance tracking and time-bound participation. (event, event team)"@en .
+
+irlcg:FirstLevelAdministrativeArea
+    a owl:Class ;
+    rdfs:subClassOf schema:AdministrativeArea ;
+    rdfs:comment "A first-level administrative division like a state or province. Represents major administrative areas with containment relationships to second-level areas. (state, province, region)"@en .
+
+irlcg:GameAction
+    a owl:Class ;
+    rdfs:subClassOf schema:PlayAction ;
+    rdfs:comment "A player's submission of points for completing a specific action within a topic/action. Has quantity of actions, the team, and action template (using the 'object' property) relationships. (submission, score, entry)"@en .
+
+irlcg:Household
+    a owl:Class ;
+    rdfs:comment "Residential unit with ownership status and living arrangements (household, home, family, residence, dwelling)"@en .
+
+irlcg:Invite
+    a owl:Class ;
+    rdfs:subClassOf schema:Action ;
+    rdfs:comment "Portable invitation fact. Recognition and downstream attribution remain application policy."@en .
+
+irlcg:Meeting
+    a owl:Class ;
+    rdfs:subClassOf schema:Event ;
+    rdfs:comment "A team meeting event. Represents scheduled gatherings with meeting type (in person or online). (gathering, session, assembly)"@en .
+
+irlcg:Mentorship
+    a owl:Class ;
+    rdfs:comment "Portable base profile for a consensual directional mentorship relationship."@en .
+
+irlcg:Mission
+    a owl:Class ;
+    rdfs:comment "Portable base profile for a goal or commitment evaluated from linked participation facts."@en .
+
+irlcg:Neighbourhood
+    a owl:Class ;
+    rdfs:subClassOf schema:Place ;
+    rdfs:comment "A neighborhood or local community area. Represents residential districts with containment relationships to administrative areas and place properties. (neighborhood, community, district)"@en .
+
+irlcg:OnceScoreAlgorithm
+    a owl:Class ;
+    rdfs:subClassOf irlcg:ScoreConfiguration ;
+    rdfs:comment "A scoring algorithm that awards the highest medal that the user has submitted points for at least once. Has ActionOption relationships for bronze, silver, and gold medals. (medal scoring, template-based, algorithm)"@en .
+
+irlcg:Opportunity
+    a owl:Class ;
+    rdfs:comment "Portable base profile for a public call for participation. Ranking and matching policy are not part of this Shape."@en .
+
+irlcg:PeaceGameDebrief
+    a owl:Class ;
+    rdfs:subClassOf schema:Thing ;
+    rdfs:comment "A comprehensive debrief covering all game actions and themes. Represents overall game reflection with creator, team, action relationships and multi-action insights. (game debrief, final review, summary)"@en .
+
+irlcg:RSVP
+    a owl:Class ;
+    rdfs:subClassOf schema:JoinAction ;
+    rdfs:comment "Portable base profile for a response or commitment to participate in an Event or Mission."@en .
+
+irlcg:Report
+    a owl:Class .
+
+irlcg:Resource
+    a owl:Class ;
+    rdfs:subClassOf schema:Answer ;
+    rdfs:comment "Educational content that players can read to learn about the game. Represents learning materials with answer properties and content relationships. (material, guide, content)"@en .
+
+irlcg:ScoreConfiguration
+    a owl:Class ;
+    rdfs:subClassOf schema:Thing ;
+    rdfs:comment "A configuration defining how scores are calculated for action. (scoring, algorithm, configuration)"@en .
+
+irlcg:SecondLevelAdministrativeArea
+    a owl:Class ;
+    rdfs:subClassOf schema:AdministrativeArea ;
+    rdfs:comment "A second-level administrative division like a county or district. Represents mid-level administrative areas with containment relationships to third-level areas. (county, district, department)"@en .
+
+irlcg:StepSet
+    a owl:Class .
+
+irlcg:Team
+    a owl:Class ;
+    rdfs:subClassOf schema:Organization ;
+    rdfs:comment "A team of players in the peace game. Always has an identifier and team leader, may have a name. Represents game groups with team leaders, meetings, messages, and member management. (group, squad, unit)"@en .
+
+irlcg:ThirdLevelAdministrativeArea
+    a owl:Class ;
+    rdfs:subClassOf schema:AdministrativeArea ;
+    rdfs:comment "A third-level administrative division like a municipality or city. Represents local administrative areas with administrative area properties and governance relationships. (municipality, city, township)"@en .
+
+irlcg:ThresholdScoreAlgorithm
+    a owl:Class ;
+    rdfs:subClassOf irlcg:ScoreConfiguration ;
+    rdfs:comment "A scoring algorithm that awards medals based on point thresholds. Represents threshold-based scoring with bronze, silver, and gold minimum score requirements. (threshold scoring, point-based, level)"@en .
+
+irlcg:Topic
+    a owl:Class ;
+    rdfs:subClassOf schema:Thing ;
+    rdfs:comment "A game topic representing a theme or category for actions. Also called \"Action\". Represents topics with score configurations, categories, and action template relationships. (action, step, task)"@en .
+
+irlcg:TopicScore
+    a owl:Class ;
+    rdfs:comment "A player's total count of actions for a topic & team. Links to UserAccount, not the Player itself. Has team relationships, medal achievements and optional uploaded images for this topic. (score, points, achievement)"@en .
+
+irlcg:TorchLight
+    a owl:Class ;
+    rdfs:comment "One lighting in the Peace Torch relay."@en .
+
+# Properties: object or datatype, as the shapes use them.
+
+irlcg:abundanceDebrief1
+    a owl:DatatypeProperty ;
+    rdfs:comment "Debrief response related to abundance topic."@en .
+
+irlcg:accommodation
+    a owl:ObjectProperty ;
+    rdfs:comment "Physical housing units associated with household"@en .
+
+irlcg:accountingGroup
+    a owl:DatatypeProperty .
+
+irlcg:action
+    a owl:ObjectProperty .
+
+irlcg:actionOption
+    a owl:ObjectProperty ;
+    rdfs:comment "Action templates associated with this action."@en .
+
+irlcg:actionTemplate
+    a owl:ObjectProperty ;
+    rdfs:comment "Action templates associated with this topic."@en .
+
+irlcg:activeTrackKey
+    a owl:DatatypeProperty ;
+    rdfs:comment "Track key to resume from."@en .
+
+irlcg:allowTeamSelection
+    a owl:DatatypeProperty ;
+    rdfs:comment "Controls whether event registration can show a team selector. When enabled, signup may choose the default team or another team already associated with the event."@en .
+
+irlcg:applicableTo
+    a owl:ObjectProperty .
+
+irlcg:attendance
+    a owl:DatatypeProperty .
+
+irlcg:attendanceHome
+    a owl:DatatypeProperty .
+
+irlcg:attendanceInPerson
+    a owl:DatatypeProperty .
+
+irlcg:attendsEvents
+    a owl:ObjectProperty ;
+    rdfs:comment "Events that the team attends."@en .
+
+irlcg:bearer
+    a owl:ObjectProperty .
+
+irlcg:bearerCity
+    a owl:DatatypeProperty .
+
+irlcg:bearerCountry
+    a owl:DatatypeProperty .
+
+irlcg:bronzeMinScore
+    a owl:DatatypeProperty .
+
+irlcg:bronzeTemplate
+    a owl:ObjectProperty .
+
+irlcg:cardTitle
+    a owl:DatatypeProperty .
+
+irlcg:category
+    a owl:DatatypeProperty .
+
+irlcg:completedBefore
+    a owl:DatatypeProperty .
+
+irlcg:containedInPlace
+    a owl:ObjectProperty .
+
+irlcg:cooperationDebrief1
+    a owl:DatatypeProperty ;
+    rdfs:comment "Debrief response related to cooperation topic."@en .
+
+irlcg:currentTeam
+    a owl:ObjectProperty ;
+    rdfs:comment "A player can be a member of multiple teams, this represents the current team they are playing under. They are still a valid member of the other teams. Use Team.members for checking membership."@en .
+
+irlcg:currentTimeSeconds
+    a owl:DatatypeProperty ;
+    rdfs:comment "Playback position in seconds for the active track."@en .
+
+irlcg:cycleDuration
+    a owl:DatatypeProperty ;
+    rdfs:comment "Recurring cycle length in days"@en .
+
+irlcg:cycleSetTime
+    a owl:DatatypeProperty ;
+    rdfs:comment "When recurring cycle was established"@en .
+
+irlcg:debriefDescription
+    a owl:DatatypeProperty ;
+    rdfs:comment "Overview summary of the experience"@en .
+
+irlcg:debriefLearnings
+    a owl:DatatypeProperty ;
+    rdfs:comment "Key insights and knowledge gained from experience"@en .
+
+irlcg:debriefProblems
+    a owl:DatatypeProperty ;
+    rdfs:comment "Obstacles, difficulties, or challenges encountered"@en .
+
+irlcg:debriefactionsTaken
+    a owl:DatatypeProperty ;
+    rdfs:comment "Specific actions completed during this activity"@en .
+
+irlcg:debriefplanGrowingEdge
+    a owl:DatatypeProperty ;
+    rdfs:comment "Personal development frontier where player is actively evolving and pushing boundaries"@en .
+
+irlcg:defaultTeam
+    a owl:ObjectProperty .
+
+irlcg:description
+    a owl:DatatypeProperty .
+
+irlcg:disabled
+    a owl:DatatypeProperty .
+
+irlcg:empowermentDebrief1
+    a owl:DatatypeProperty .
+
+irlcg:endDate
+    a owl:DatatypeProperty .
+
+irlcg:estimatedCo2Reduction
+    a owl:DatatypeProperty ;
+    rdfs:comment "CO2 reduction in kg"@en .
+
+irlcg:estimatedCost
+    a owl:DatatypeProperty ;
+    rdfs:comment "Expected monetary cost in dollars"@en .
+
+irlcg:estimatedTimeMax
+    a owl:DatatypeProperty ;
+    rdfs:comment "Estimated maximum time to complete an action in minutes"@en .
+
+irlcg:estimatedTimeMin
+    a owl:DatatypeProperty ;
+    rdfs:comment "Estimated time to complete an action in minutes"@en .
+
+irlcg:event
+    a owl:ObjectProperty .
+
+irlcg:eventLogo
+    a owl:ObjectProperty .
+
+irlcg:faithDebrief1
+    a owl:DatatypeProperty ;
+    rdfs:comment "Debrief response related to faith topic."@en .
+
+irlcg:faithDebrief2
+    a owl:DatatypeProperty ;
+    rdfs:comment "Debrief response related to faith topic."@en .
+
+irlcg:faithDebrief3
+    a owl:DatatypeProperty ;
+    rdfs:comment "Debrief response related to faith topic."@en .
+
+irlcg:faithDebrief4
+    a owl:DatatypeProperty ;
+    rdfs:comment "Debrief response related to faith topic."@en .
+
+irlcg:faithDebrief5
+    a owl:DatatypeProperty ;
+    rdfs:comment "Debrief response related to faith topic."@en .
+
+irlcg:faithDebrief6
+    a owl:DatatypeProperty ;
+    rdfs:comment "Debrief response related to faith topic."@en .
+
+irlcg:goldMinScore
+    a owl:DatatypeProperty .
+
+irlcg:goldTemplate
+    a owl:ObjectProperty .
+
+irlcg:hasImage
+    a owl:ObjectProperty .
+
+irlcg:hasInstance
+    a owl:ObjectProperty .
+
+irlcg:hasTakenAction
+    a owl:DatatypeProperty ;
+    rdfs:comment "True once the Player has made at least one ActionSubmission."@en .
+
+irlcg:heardTracksJson
+    a owl:DatatypeProperty ;
+    rdfs:comment "Serialized heard-track completion map keyed by stable trackKey."@en .
+
+irlcg:intendedMedal
+    a owl:DatatypeProperty ;
+    rdfs:comment "Target achievement level (1=bronze, 2=silver, 3=gold)"@en .
+
+irlcg:isBonus
+    a owl:DatatypeProperty ;
+    rdfs:comment "Flag for an Optional extra action beyond required actions for topic."@en .
+
+irlcg:isCustom
+    a owl:DatatypeProperty ;
+    rdfs:comment "User-created vs system template for an action under a topic."@en .
+
+irlcg:isEventMode
+    a owl:DatatypeProperty ;
+    rdfs:comment "Event mode: true = simplified menu, event totals, event gameboard; false = full menu, regular totals."@en .
+
+irlcg:language
+    a owl:DatatypeProperty ;
+    rdfs:comment "Language variant this history applies to."@en .
+
+irlcg:litAt
+    a owl:DatatypeProperty .
+
+irlcg:loveDebrief1
+    a owl:DatatypeProperty ;
+    rdfs:comment "Debrief response related to love topic."@en .
+
+irlcg:material
+    a owl:ObjectProperty ;
+    rdfs:comment "Physical items required to compleate the action."@en .
+
+irlcg:medal
+    a owl:DatatypeProperty ;
+    rdfs:comment "The type of medal (1= Bronze, 2= Silver, 3= Gold)."@en .
+
+irlcg:meetingSchedule
+    a owl:DatatypeProperty .
+
+irlcg:meetingType
+    a owl:DatatypeProperty ;
+    rdfs:comment "Meeting format (inPerson, online, hybrid)"@en .
+
+irlcg:name
+    a owl:DatatypeProperty .
+
+irlcg:nextMeetingDate
+    a owl:DatatypeProperty ;
+    rdfs:comment "Date of the next scheduled team meeting."@en .
+
+irlcg:onenessDebrief1
+    a owl:DatatypeProperty ;
+    rdfs:comment "Debrief response related to oneness topic."@en .
+
+irlcg:option
+    a owl:ObjectProperty ;
+    rdfs:comment "Action option this action fulfills"@en .
+
+irlcg:ownership
+    a owl:DatatypeProperty ;
+    rdfs:comment "Housing tenure (0=owned, 1=rented)"@en .
+
+irlcg:pinned
+    a owl:DatatypeProperty ;
+    rdfs:comment "Pins this event to the top of quick-event lists."@en .
+
+irlcg:planGrowingEdge
+    a owl:DatatypeProperty ;
+    rdfs:comment "Personal development frontier player intends to explore"@en .
+
+irlcg:planIntentionStatement
+    a owl:DatatypeProperty ;
+    rdfs:comment "Commitment statement of what player will accomplish"@en .
+
+irlcg:planTeamSupport
+    a owl:DatatypeProperty ;
+    rdfs:comment "Support needed from team to achieve plan"@en .
+
+irlcg:points
+    a owl:DatatypeProperty ;
+    rdfs:comment "Legacy: point value (system now counts actions instead)"@en .
+
+irlcg:priority
+    a owl:DatatypeProperty ;
+    rdfs:comment "High priority action flag"@en .
+
+irlcg:programKey
+    a owl:DatatypeProperty ;
+    rdfs:comment "Stable program identifier for the playlist."@en .
+
+irlcg:purpleTheme
+    a owl:DatatypeProperty ;
+    rdfs:comment "Uses the purple featured-event card theme."@en .
+
+irlcg:quantity
+    a owl:DatatypeProperty ;
+    rdfs:comment "Number of action(s) completed"@en .
+
+irlcg:receivedFrom
+    a owl:ObjectProperty .
+
+irlcg:report
+    a owl:ObjectProperty .
+
+irlcg:reportingForm
+    a owl:ObjectProperty .
+
+irlcg:resource
+    a owl:ObjectProperty ;
+    rdfs:comment "Information resources, guides, local businesses, purchaese links etc."@en .
+
+irlcg:route
+    a owl:DatatypeProperty .
+
+irlcg:scheduledTime1
+    a owl:DatatypeProperty ;
+    rdfs:comment "First scheduled time slot for action"@en .
+
+irlcg:scheduledTime2
+    a owl:DatatypeProperty ;
+    rdfs:comment "Second scheduled time slot for action"@en .
+
+irlcg:scheduledTime3
+    a owl:DatatypeProperty ;
+    rdfs:comment "Third scheduled time slot for action"@en .
+
+irlcg:scheduledTime4
+    a owl:DatatypeProperty ;
+    rdfs:comment "Fourth scheduled time slot for action"@en .
+
+irlcg:scheduledTime5
+    a owl:DatatypeProperty ;
+    rdfs:comment "Fifth scheduled time slot for action"@en .
+
+irlcg:scheduledTime6
+    a owl:DatatypeProperty ;
+    rdfs:comment "Sixth scheduled time slot for action"@en .
+
+irlcg:scheduledTime7
+    a owl:DatatypeProperty ;
+    rdfs:comment "Seventh scheduled time slot for action"@en .
+
+irlcg:scheduledTimeEnd1
+    a owl:DatatypeProperty ;
+    rdfs:comment "End time for first scheduled time slot"@en .
+
+irlcg:scheduledTimeEnd2
+    a owl:DatatypeProperty ;
+    rdfs:comment "End time for second scheduled time slot"@en .
+
+irlcg:scheduledTimeEnd3
+    a owl:DatatypeProperty ;
+    rdfs:comment "End time for third scheduled time slot"@en .
+
+irlcg:scheduledTimeEnd4
+    a owl:DatatypeProperty ;
+    rdfs:comment "End time for fourth scheduled time slot"@en .
+
+irlcg:scheduledTimeEnd5
+    a owl:DatatypeProperty ;
+    rdfs:comment "End time for fifth scheduled time slot"@en .
+
+irlcg:scheduledTimeEnd6
+    a owl:DatatypeProperty ;
+    rdfs:comment "End time for sixth scheduled time slot"@en .
+
+irlcg:scheduledTimeEnd7
+    a owl:DatatypeProperty ;
+    rdfs:comment "End time for seventh scheduled time slot"@en .
+
+irlcg:score
+    a owl:DatatypeProperty ;
+    rdfs:comment "The total action count for the topic. Can be recalculated by looking at all the individual GameActions of the user for this topic"@en .
+
+irlcg:scoreConfiguration
+    a owl:ObjectProperty .
+
+irlcg:showPeacegameLogo
+    a owl:DatatypeProperty .
+
+irlcg:silverMinScore
+    a owl:DatatypeProperty .
+
+irlcg:silverTemplate
+    a owl:ObjectProperty .
+
+irlcg:startDate
+    a owl:DatatypeProperty .
+
+irlcg:steps
+    a owl:ObjectProperty .
+
+irlcg:team
+    a owl:ObjectProperty .
+
+irlcg:teamLeader
+    a owl:ObjectProperty ;
+    rdfs:comment "Leader of the team, responsible for team management and coordination."@en .
+
+irlcg:teamLeaderMessage
+    a owl:DatatypeProperty .
+
+irlcg:timeDescription
+    a owl:DatatypeProperty ;
+    rdfs:comment "Human-readable time requirements explanation"@en .
+
+irlcg:topic
+    a owl:ObjectProperty .
+
+irlcg:unityDebrief1
+    a owl:DatatypeProperty .
+
+irlcg:updatedAt
+    a owl:DatatypeProperty ;
+    rdfs:comment "Server-authored timestamp for the last merged update."@en .
+
+irlcg:url
+    a owl:DatatypeProperty .
+
+irlcg:withoutAuthentication
+    a owl:DatatypeProperty ;
+    rdfs:comment "Player's user account has not been authenticated yet."@en .

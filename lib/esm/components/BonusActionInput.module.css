@@ -1,0 +1,165 @@
+.BonusActionInput {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 4px;
+}
+
+.bonusLabel {
+  font-family: var(--ld-app-body-text-family);
+}
+
+.bonusRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.bonusRow .bonusInput {
+  flex: 0 0 70px;
+  width: 70px;
+  height: 36px;
+  min-height: 36px;
+  box-sizing: border-box;
+  border: 1px solid var(--secondary-color);
+  background-color: var(--page-color);
+  border-radius: 5px;
+  margin: 0;
+  padding: 0 5px;
+}
+
+.addYourOwnPeaceAction {
+  font-weight: bold;
+  p {
+    margin-bottom: 26px;
+  }
+}
+
+.select {
+  flex: 1;
+  min-width: 0;
+  margin-top: 0;
+  width: auto;
+  --select-trigger-bg: var(--field-bg);
+  --select-trigger-bg-hover: var(--field-bg);
+  --select-trigger-bg-focus: var(--field-bg);
+}
+
+.bonusRow .select button {
+  height: 36px;
+  min-height: 36px;
+  padding: 0 10px;
+  background-color: #ffffff;
+  border: 1px solid var(--ld-ref-color-gray-300);
+  border-radius: 5px;
+  box-shadow: none;
+}
+
+.bonusRow .select button:hover,
+.bonusRow .select button:focus-visible {
+  background-color: #ffffff;
+  border-color: var(--ld-ref-color-gray-300);
+}
+
+.menu {
+  background-color: #ffffff;
+  border: 1px solid var(--ld-ref-color-gray-300);
+  border-radius: 5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.menu [cmdk-list] {
+  padding: 4px;
+  background-color: #ffffff;
+}
+
+.menu [cmdk-item] {
+  padding: 8px 10px;
+  background-color: #ffffff;
+  color: var(--main-color);
+}
+
+.menu [cmdk-item][aria-selected='true'] {
+  background-color: var(--page-color);
+}
+
+.textArea {
+  padding: 15px;
+  border-radius: 15px;
+  width: 100%;
+  height: 130px;
+  box-sizing: border-box;
+  resize: none;
+
+  &:focus {
+    border-color: var(--secondary-color);
+    outline: none;
+  }
+
+  &::placeholder {
+    font-family: Roboto;
+    font-size: 16px;
+  }
+}
+
+.actionModal {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  width: 350px;
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 2px 2px 6px rgba(176, 176, 176, 0.5);
+  background-color: var(--page-color);
+  color: var(--main-color);
+  font-family: var(--ld-app-body-text-family);
+
+  .modalTitle {
+    margin: 0;
+    color: var(--main-color);
+    font-family: var(--ld-app-body-text-family);
+    font-weight: 700;
+    text-align: center;
+  }
+
+  label {
+    font-weight: 500;
+    font-size: var(--field-font-size-sm);
+    text-decoration: none;
+  }
+
+  .addButton {
+    width: 100%;
+    margin-inline: auto;
+    font-family: var(--ld-app-body-text-family);
+    font-weight: var(--ld-ref-font-weight-bold);
+  }
+}
+
+.helperText {
+  font-size: smaller;
+  color: var(--ld-app-color-error);
+}
+
+.actionModal input[aria-invalid='true'] {
+  border-color: var(--ld-app-color-error);
+}
+
+.selectOptionListItem {
+  h3 {
+    font-size: 1rem;
+  }
+
+  p {
+    font-size: 15px;
+    margin: 0 !important;
+  }
+}
+
+.note {
+  font-family: var(--ld-app-body-text-family);
+  font-size: 14px;
+}

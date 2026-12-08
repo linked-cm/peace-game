@@ -1,0 +1,2536 @@
+@prefix core: <https://linked.cm/ont/core/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://linked.cm/shape/peace-game/Action>
+  a sh:NodeShape ;
+  rdfs:comment "A game topic representing a theme or category for actions. Also called \"Action\". Represents topics with score configurations, categories, and action template relationships. (action, step, task)" ;
+  sh:property <https://linked.cm/shape/peace-game/Action/actionInstances> ;
+  sh:property <https://linked.cm/shape/peace-game/Action/actionOptions> ;
+  sh:property <https://linked.cm/shape/peace-game/Action/category> ;
+  sh:property <https://linked.cm/shape/peace-game/Action/route> ;
+  sh:property <https://linked.cm/shape/peace-game/Action/scoreConfiguration> ;
+  sh:targetClass <https://linked.cm/ont/irlcg/Action> ;
+  core:isExtending <https://linked.cm/shape/schema/Thing> .
+
+<https://linked.cm/shape/peace-game/Action/actionInstances>
+  a sh:PropertyShape ;
+  rdfs:label "actionInstances" ;
+  sh:node <https://linked.cm/shape/peace-game/Action> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/hasInstance> .
+
+<https://linked.cm/shape/peace-game/Action/actionOptions>
+  a sh:PropertyShape ;
+  rdfs:label "actionOptions" ;
+  sh:description "Action templates associated with this action." ;
+  sh:node <https://linked.cm/shape/peace-game/ActionOption> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/actionOption> .
+
+<https://linked.cm/shape/peace-game/Action/category>
+  a sh:PropertyShape ;
+  rdfs:label "category" ;
+  sh:description "A collection of related actions forming a broader theme." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/category> .
+
+<https://linked.cm/shape/peace-game/Action/route>
+  a sh:PropertyShape ;
+  rdfs:label "route" ;
+  sh:description "The route path for this action in the application (e.g., /empowerment, /oneness)." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/route> .
+
+<https://linked.cm/shape/peace-game/Action/scoreConfiguration>
+  a sh:PropertyShape ;
+  rdfs:label "scoreConfiguration" ;
+  sh:description "How actions are counted for this action." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/peace-game/ScoreConfiguration> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/scoreConfiguration> .
+
+<https://linked.cm/shape/peace-game/ActionDebrief>
+  a sh:NodeShape ;
+  rdfs:comment "Player reflection capturing lessons learned, challenges faced, and personal growth areas from game activities (debrief, reflection, review, assessment)" ;
+  sh:property <https://linked.cm/shape/peace-game/ActionDebrief/action> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionDebrief/additionalType> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionDebrief/alternateName> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionDebrief/creator> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionDebrief/debriefDescription> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionDebrief/debriefLearnings> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionDebrief/debriefProblems> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionDebrief/debriefactionsTaken> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionDebrief/debriefplanGrowingEdge> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionDebrief/description> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionDebrief/disambiguatingDescription> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionDebrief/event> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionDebrief/identifier> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionDebrief/image> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionDebrief/name> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionDebrief/team> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionDebrief/url> ;
+  sh:targetClass <https://linked.cm/ont/irlcg/ActionDebrief> ;
+  core:isExtending <https://linked.cm/shape/schema/Thing> .
+
+<https://linked.cm/shape/peace-game/ActionDebrief/action>
+  a sh:PropertyShape ;
+  rdfs:label "action" ;
+  sh:description "Action being reflected upon (Subject, Action)" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/peace-game/Action> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/action> .
+
+<https://linked.cm/shape/peace-game/ActionDebrief/additionalType>
+  a sh:PropertyShape ;
+  rdfs:label "additionalType" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/additionalType> .
+
+<https://linked.cm/shape/peace-game/ActionDebrief/alternateName>
+  a sh:PropertyShape ;
+  rdfs:label "alternateName" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/alternateName> .
+
+<https://linked.cm/shape/peace-game/ActionDebrief/creator>
+  a sh:PropertyShape ;
+  rdfs:label "creator" ;
+  sh:description "Player who authored this reflection" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/sioc/UserAccount> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <http://rdfs.org/sioc/ns#has_creator> .
+
+<https://linked.cm/shape/peace-game/ActionDebrief/debriefDescription>
+  a sh:PropertyShape ;
+  rdfs:label "debriefDescription" ;
+  sh:description "Overview summary of the experience" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/debriefDescription> .
+
+<https://linked.cm/shape/peace-game/ActionDebrief/debriefLearnings>
+  a sh:PropertyShape ;
+  rdfs:label "debriefLearnings" ;
+  sh:description "Key insights and knowledge gained from experience" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/debriefLearnings> .
+
+<https://linked.cm/shape/peace-game/ActionDebrief/debriefProblems>
+  a sh:PropertyShape ;
+  rdfs:label "debriefProblems" ;
+  sh:description "Obstacles, difficulties, or challenges encountered" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/debriefProblems> .
+
+<https://linked.cm/shape/peace-game/ActionDebrief/debriefactionsTaken>
+  a sh:PropertyShape ;
+  rdfs:label "debriefactionsTaken" ;
+  sh:description "Specific actions completed during this activity" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/debriefactionsTaken> .
+
+<https://linked.cm/shape/peace-game/ActionDebrief/debriefplanGrowingEdge>
+  a sh:PropertyShape ;
+  rdfs:label "debriefplanGrowingEdge" ;
+  sh:description "Personal development frontier where player is actively evolving and pushing boundaries" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/debriefplanGrowingEdge> .
+
+<https://linked.cm/shape/peace-game/ActionDebrief/description>
+  a sh:PropertyShape ;
+  rdfs:label "description" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/description> .
+
+<https://linked.cm/shape/peace-game/ActionDebrief/disambiguatingDescription>
+  a sh:PropertyShape ;
+  rdfs:label "disambiguatingDescription" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/disambiguatingDescription> .
+
+<https://linked.cm/shape/peace-game/ActionDebrief/event>
+  a sh:PropertyShape ;
+  rdfs:label "event" ;
+  sh:description "Event context for this action debrief. Links to the Event this debrief belongs to." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/peace-game/Event> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/event> .
+
+<https://linked.cm/shape/peace-game/ActionDebrief/identifier>
+  a sh:PropertyShape ;
+  rdfs:label "identifier" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/identifier> .
+
+<https://linked.cm/shape/peace-game/ActionDebrief/image>
+  a sh:PropertyShape ;
+  rdfs:label "image" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/schema/ImageObject> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <http://schema.org/image> ;
+  core:contains "true"^^xsd:boolean .
+
+<https://linked.cm/shape/peace-game/ActionDebrief/name>
+  a sh:PropertyShape ;
+  rdfs:label "name" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/name> .
+
+<https://linked.cm/shape/peace-game/ActionDebrief/team>
+  a sh:PropertyShape ;
+  rdfs:label "team" ;
+  sh:description "Team context for this debrief" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/peace-game/Team> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/team> .
+
+<https://linked.cm/shape/peace-game/ActionDebrief/url>
+  a sh:PropertyShape ;
+  rdfs:label "url" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/url> .
+
+<https://linked.cm/shape/peace-game/ActionOption>
+  a sh:NodeShape ;
+  rdfs:comment "A template defining specific action options players can choose from. Represents action details with time estimates, costs, materials, resources, and action values. (template, option, choice)" ;
+  sh:property <https://linked.cm/shape/peace-game/ActionOption/additionalType> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionOption/alternateName> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionOption/cycleDuration> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionOption/cycleSetTime> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionOption/disambiguatingDescription> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionOption/estimatedCo2Reduction> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionOption/estimatedCost> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionOption/estimatedTimeMax> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionOption/estimatedTimeMin> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionOption/isBonus> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionOption/isCustom> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionOption/materials> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionOption/points> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionOption/priority> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionOption/resources> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionOption/timeDescription> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionOption/url> ;
+  sh:targetClass <https://linked.cm/ont/irlcg/ActionOption> ;
+  core:isExtending <https://linked.cm/shape/schema/Thing> .
+
+<https://linked.cm/shape/peace-game/ActionOption/additionalType>
+  a sh:PropertyShape ;
+  rdfs:label "additionalType" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/additionalType> .
+
+<https://linked.cm/shape/peace-game/ActionOption/alternateName>
+  a sh:PropertyShape ;
+  rdfs:label "alternateName" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/alternateName> .
+
+<https://linked.cm/shape/peace-game/ActionOption/cycleDuration>
+  a sh:PropertyShape ;
+  rdfs:label "cycleDuration" ;
+  sh:datatype xsd:duration ;
+  sh:description "Recurring cycle length in days" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/cycleDuration> .
+
+<https://linked.cm/shape/peace-game/ActionOption/cycleSetTime>
+  a sh:PropertyShape ;
+  rdfs:label "cycleSetTime" ;
+  sh:description "When recurring cycle was established" ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/cycleSetTime> .
+
+<https://linked.cm/shape/peace-game/ActionOption/disambiguatingDescription>
+  a sh:PropertyShape ;
+  rdfs:label "disambiguatingDescription" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/disambiguatingDescription> .
+
+<https://linked.cm/shape/peace-game/ActionOption/estimatedCo2Reduction>
+  a sh:PropertyShape ;
+  rdfs:label "estimatedCo2Reduction" ;
+  sh:datatype xsd:integer ;
+  sh:description "CO2 reduction in kg" ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/estimatedCo2Reduction> .
+
+<https://linked.cm/shape/peace-game/ActionOption/estimatedCost>
+  a sh:PropertyShape ;
+  rdfs:label "estimatedCost" ;
+  sh:datatype xsd:integer ;
+  sh:description "Expected monetary cost in dollars" ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/estimatedCost> .
+
+<https://linked.cm/shape/peace-game/ActionOption/estimatedTimeMax>
+  a sh:PropertyShape ;
+  rdfs:label "estimatedTimeMax" ;
+  sh:datatype xsd:duration ;
+  sh:description "Estimated maximum time to complete an action in minutes" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/estimatedTimeMax> .
+
+<https://linked.cm/shape/peace-game/ActionOption/estimatedTimeMin>
+  a sh:PropertyShape ;
+  rdfs:label "estimatedTimeMin" ;
+  sh:datatype xsd:duration ;
+  sh:description "Estimated time to complete an action in minutes" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/estimatedTimeMin> .
+
+<https://linked.cm/shape/peace-game/ActionOption/isBonus>
+  a sh:PropertyShape ;
+  rdfs:label "isBonus" ;
+  sh:datatype xsd:boolean ;
+  sh:description "Flag for an Optional extra action beyond required actions for topic." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/isBonus> .
+
+<https://linked.cm/shape/peace-game/ActionOption/isCustom>
+  a sh:PropertyShape ;
+  rdfs:label "isCustom" ;
+  sh:datatype xsd:boolean ;
+  sh:description "User-created vs system template for an action under a topic." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/isCustom> .
+
+<https://linked.cm/shape/peace-game/ActionOption/materials>
+  a sh:PropertyShape ;
+  rdfs:label "materials" ;
+  sh:description "Physical items required to compleate the action." ;
+  sh:node <https://linked.cm/shape/schema/Thing> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/material> .
+
+<https://linked.cm/shape/peace-game/ActionOption/points>
+  a sh:PropertyShape ;
+  rdfs:label "points" ;
+  sh:datatype xsd:integer ;
+  sh:description "Legacy: point value (system now counts actions instead)" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/points> .
+
+<https://linked.cm/shape/peace-game/ActionOption/priority>
+  a sh:PropertyShape ;
+  rdfs:label "priority" ;
+  sh:datatype xsd:boolean ;
+  sh:description "High priority action flag" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/priority> .
+
+<https://linked.cm/shape/peace-game/ActionOption/resources>
+  a sh:PropertyShape ;
+  rdfs:label "resources" ;
+  sh:description "Information resources, guides, local businesses, purchaese links etc." ;
+  sh:node <https://linked.cm/shape/peace-game/Resource> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/resource> .
+
+<https://linked.cm/shape/peace-game/ActionOption/timeDescription>
+  a sh:PropertyShape ;
+  rdfs:label "timeDescription" ;
+  sh:datatype xsd:string ;
+  sh:description "Human-readable time requirements explanation" ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/timeDescription> .
+
+<https://linked.cm/shape/peace-game/ActionOption/url>
+  a sh:PropertyShape ;
+  rdfs:label "url" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/url> .
+
+<https://linked.cm/shape/peace-game/ActionPlan>
+  a sh:NodeShape ;
+  rdfs:comment "Player's planned actions for an action including goals, growing edge, schedule, and intended outcomes (plan, strategy, intentions, commitment)" ;
+  sh:property <https://linked.cm/shape/peace-game/ActionPlan/action> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionPlan/additionalType> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionPlan/alternateName> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionPlan/creator> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionPlan/description> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionPlan/disambiguatingDescription> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionPlan/event> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionPlan/identifier> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionPlan/image> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionPlan/intendedMedal> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionPlan/name> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionPlan/planGrowingEdge> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionPlan/planIntentionStatement> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionPlan/planTeamSupport> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionPlan/scheduledTime1> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionPlan/scheduledTime2> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionPlan/scheduledTime3> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionPlan/scheduledTime4> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionPlan/scheduledTime5> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionPlan/scheduledTime6> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionPlan/scheduledTime7> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionPlan/scheduledTimeEnd1> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionPlan/scheduledTimeEnd2> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionPlan/scheduledTimeEnd3> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionPlan/scheduledTimeEnd4> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionPlan/scheduledTimeEnd5> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionPlan/scheduledTimeEnd6> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionPlan/scheduledTimeEnd7> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionPlan/team> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionPlan/url> ;
+  sh:targetClass <https://linked.cm/ont/irlcg/ActionPlan> ;
+  core:isExtending <https://linked.cm/shape/schema/Thing> .
+
+<https://linked.cm/shape/peace-game/ActionPlan/action>
+  a sh:PropertyShape ;
+  rdfs:label "action" ;
+  sh:description "Action this action plan is for" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/peace-game/Action> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/action> .
+
+<https://linked.cm/shape/peace-game/ActionPlan/additionalType>
+  a sh:PropertyShape ;
+  rdfs:label "additionalType" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/additionalType> .
+
+<https://linked.cm/shape/peace-game/ActionPlan/alternateName>
+  a sh:PropertyShape ;
+  rdfs:label "alternateName" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/alternateName> .
+
+<https://linked.cm/shape/peace-game/ActionPlan/creator>
+  a sh:PropertyShape ;
+  rdfs:label "creator" ;
+  sh:description "Player who created this plan" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/sioc/UserAccount> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <http://rdfs.org/sioc/ns#has_creator> .
+
+<https://linked.cm/shape/peace-game/ActionPlan/description>
+  a sh:PropertyShape ;
+  rdfs:label "description" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/description> .
+
+<https://linked.cm/shape/peace-game/ActionPlan/disambiguatingDescription>
+  a sh:PropertyShape ;
+  rdfs:label "disambiguatingDescription" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/disambiguatingDescription> .
+
+<https://linked.cm/shape/peace-game/ActionPlan/event>
+  a sh:PropertyShape ;
+  rdfs:label "event" ;
+  sh:description "Event context for this action plan. Links to the Event this plan belongs to." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/peace-game/Event> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/event> .
+
+<https://linked.cm/shape/peace-game/ActionPlan/identifier>
+  a sh:PropertyShape ;
+  rdfs:label "identifier" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/identifier> .
+
+<https://linked.cm/shape/peace-game/ActionPlan/image>
+  a sh:PropertyShape ;
+  rdfs:label "image" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/schema/ImageObject> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <http://schema.org/image> ;
+  core:contains "true"^^xsd:boolean .
+
+<https://linked.cm/shape/peace-game/ActionPlan/intendedMedal>
+  a sh:PropertyShape ;
+  rdfs:label "intendedMedal" ;
+  sh:datatype xsd:integer ;
+  sh:description "Target achievement level (1=bronze, 2=silver, 3=gold)" ;
+  sh:in <https://linked.cm/shape/peace-game/ActionPlan/intendedMedal/in/0> ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/intendedMedal> .
+
+<https://linked.cm/shape/peace-game/ActionPlan/intendedMedal/in/0>
+  a rdf:List ;
+  rdf:first "1"^^xsd:integer ;
+  rdf:rest <https://linked.cm/shape/peace-game/ActionPlan/intendedMedal/in/1> .
+
+<https://linked.cm/shape/peace-game/ActionPlan/intendedMedal/in/1>
+  a rdf:List ;
+  rdf:first "2"^^xsd:integer ;
+  rdf:rest <https://linked.cm/shape/peace-game/ActionPlan/intendedMedal/in/2> .
+
+<https://linked.cm/shape/peace-game/ActionPlan/intendedMedal/in/2>
+  a rdf:List ;
+  rdf:first "3"^^xsd:integer ;
+  rdf:rest rdf:nil .
+
+<https://linked.cm/shape/peace-game/ActionPlan/name>
+  a sh:PropertyShape ;
+  rdfs:label "name" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/name> .
+
+<https://linked.cm/shape/peace-game/ActionPlan/planGrowingEdge>
+  a sh:PropertyShape ;
+  rdfs:label "planGrowingEdge" ;
+  sh:description "Personal development frontier player intends to explore" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/planGrowingEdge> .
+
+<https://linked.cm/shape/peace-game/ActionPlan/planIntentionStatement>
+  a sh:PropertyShape ;
+  rdfs:label "planIntentionStatement" ;
+  sh:description "Commitment statement of what player will accomplish" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/planIntentionStatement> .
+
+<https://linked.cm/shape/peace-game/ActionPlan/planTeamSupport>
+  a sh:PropertyShape ;
+  rdfs:label "planTeamSupport" ;
+  sh:description "Support needed from team to achieve plan" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/planTeamSupport> .
+
+<https://linked.cm/shape/peace-game/ActionPlan/scheduledTime1>
+  a sh:PropertyShape ;
+  rdfs:label "scheduledTime1" ;
+  sh:datatype xsd:dateTime ;
+  sh:description "First scheduled time slot for action" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/scheduledTime1> .
+
+<https://linked.cm/shape/peace-game/ActionPlan/scheduledTime2>
+  a sh:PropertyShape ;
+  rdfs:label "scheduledTime2" ;
+  sh:datatype xsd:dateTime ;
+  sh:description "Second scheduled time slot for action" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/scheduledTime2> .
+
+<https://linked.cm/shape/peace-game/ActionPlan/scheduledTime3>
+  a sh:PropertyShape ;
+  rdfs:label "scheduledTime3" ;
+  sh:datatype xsd:dateTime ;
+  sh:description "Third scheduled time slot for action" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/scheduledTime3> .
+
+<https://linked.cm/shape/peace-game/ActionPlan/scheduledTime4>
+  a sh:PropertyShape ;
+  rdfs:label "scheduledTime4" ;
+  sh:datatype xsd:dateTime ;
+  sh:description "Fourth scheduled time slot for action" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/scheduledTime4> .
+
+<https://linked.cm/shape/peace-game/ActionPlan/scheduledTime5>
+  a sh:PropertyShape ;
+  rdfs:label "scheduledTime5" ;
+  sh:datatype xsd:dateTime ;
+  sh:description "Fifth scheduled time slot for action" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/scheduledTime5> .
+
+<https://linked.cm/shape/peace-game/ActionPlan/scheduledTime6>
+  a sh:PropertyShape ;
+  rdfs:label "scheduledTime6" ;
+  sh:datatype xsd:dateTime ;
+  sh:description "Sixth scheduled time slot for action" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/scheduledTime6> .
+
+<https://linked.cm/shape/peace-game/ActionPlan/scheduledTime7>
+  a sh:PropertyShape ;
+  rdfs:label "scheduledTime7" ;
+  sh:datatype xsd:dateTime ;
+  sh:description "Seventh scheduled time slot for action" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/scheduledTime7> .
+
+<https://linked.cm/shape/peace-game/ActionPlan/scheduledTimeEnd1>
+  a sh:PropertyShape ;
+  rdfs:label "scheduledTimeEnd1" ;
+  sh:datatype xsd:dateTime ;
+  sh:description "End time for first scheduled time slot" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/scheduledTimeEnd1> .
+
+<https://linked.cm/shape/peace-game/ActionPlan/scheduledTimeEnd2>
+  a sh:PropertyShape ;
+  rdfs:label "scheduledTimeEnd2" ;
+  sh:datatype xsd:dateTime ;
+  sh:description "End time for second scheduled time slot" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/scheduledTimeEnd2> .
+
+<https://linked.cm/shape/peace-game/ActionPlan/scheduledTimeEnd3>
+  a sh:PropertyShape ;
+  rdfs:label "scheduledTimeEnd3" ;
+  sh:datatype xsd:dateTime ;
+  sh:description "End time for third scheduled time slot" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/scheduledTimeEnd3> .
+
+<https://linked.cm/shape/peace-game/ActionPlan/scheduledTimeEnd4>
+  a sh:PropertyShape ;
+  rdfs:label "scheduledTimeEnd4" ;
+  sh:datatype xsd:dateTime ;
+  sh:description "End time for fourth scheduled time slot" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/scheduledTimeEnd4> .
+
+<https://linked.cm/shape/peace-game/ActionPlan/scheduledTimeEnd5>
+  a sh:PropertyShape ;
+  rdfs:label "scheduledTimeEnd5" ;
+  sh:datatype xsd:dateTime ;
+  sh:description "End time for fifth scheduled time slot" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/scheduledTimeEnd5> .
+
+<https://linked.cm/shape/peace-game/ActionPlan/scheduledTimeEnd6>
+  a sh:PropertyShape ;
+  rdfs:label "scheduledTimeEnd6" ;
+  sh:datatype xsd:dateTime ;
+  sh:description "End time for sixth scheduled time slot" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/scheduledTimeEnd6> .
+
+<https://linked.cm/shape/peace-game/ActionPlan/scheduledTimeEnd7>
+  a sh:PropertyShape ;
+  rdfs:label "scheduledTimeEnd7" ;
+  sh:datatype xsd:dateTime ;
+  sh:description "End time for seventh scheduled time slot" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/scheduledTimeEnd7> .
+
+<https://linked.cm/shape/peace-game/ActionPlan/team>
+  a sh:PropertyShape ;
+  rdfs:label "team" ;
+  sh:description "Team context for this plan" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/peace-game/Team> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/team> .
+
+<https://linked.cm/shape/peace-game/ActionPlan/url>
+  a sh:PropertyShape ;
+  rdfs:label "url" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/url> .
+
+<https://linked.cm/shape/peace-game/ActionSubmission>
+  a sh:NodeShape ;
+  rdfs:comment "A player's submission of points for completing a specific action within a topic/action. Has quantity of actions, the team, and action template (using the 'object' property) relationships. (submission, score, entry)" ;
+  sh:property <https://linked.cm/shape/peace-game/ActionSubmission/action> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionSubmission/event> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionSubmission/option> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionSubmission/quantity> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionSubmission/team> ;
+  sh:targetClass <https://linked.cm/ont/irlcg/ActionSubmission> ;
+  core:isExtending <https://linked.cm/shape/schema/PlayAction> .
+
+<https://linked.cm/shape/peace-game/ActionSubmission/action>
+  a sh:PropertyShape ;
+  rdfs:label "action" ;
+  sh:description "Action this action fulfills" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/peace-game/Action> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/action> .
+
+<https://linked.cm/shape/peace-game/ActionSubmission/event>
+  a sh:PropertyShape ;
+  rdfs:label "event" ;
+  sh:description "Event context for this action submission. Links to the Event this submission belongs to." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/peace-game/Event> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/event> .
+
+<https://linked.cm/shape/peace-game/ActionSubmission/option>
+  a sh:PropertyShape ;
+  rdfs:label "option" ;
+  sh:description "Action option this action fulfills" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/peace-game/ActionOption> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/option> .
+
+<https://linked.cm/shape/peace-game/ActionSubmission/quantity>
+  a sh:PropertyShape ;
+  rdfs:label "quantity" ;
+  sh:datatype xsd:integer ;
+  sh:description "Number of action(s) completed" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:maxInclusive "1000"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/quantity> .
+
+<https://linked.cm/shape/peace-game/ActionSubmission/team>
+  a sh:PropertyShape ;
+  rdfs:label "team" ;
+  sh:description "Team the user was in when they completed the action" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/peace-game/Team> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/team> .
+
+<https://linked.cm/shape/peace-game/ActionTemplate>
+  a sh:NodeShape ;
+  rdfs:comment "A template defining specific action options players can choose from. Represents action details with time estimates, costs, materials, resources, and action values. (template, option, choice)" ;
+  sh:property <https://linked.cm/shape/peace-game/ActionTemplate/additionalType> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionTemplate/alternateName> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionTemplate/cycleDuration> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionTemplate/cycleSetTime> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionTemplate/disambiguatingDescription> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionTemplate/estimatedCo2Reduction> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionTemplate/estimatedCost> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionTemplate/estimatedTimeMax> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionTemplate/estimatedTimeMin> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionTemplate/isBonus> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionTemplate/isCustom> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionTemplate/materials> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionTemplate/points> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionTemplate/priority> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionTemplate/resources> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionTemplate/timeDescription> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionTemplate/url> ;
+  sh:targetClass <https://linked.cm/ont/irlcg/ActionTemplate> ;
+  core:isExtending <https://linked.cm/shape/schema/Thing> .
+
+<https://linked.cm/shape/peace-game/ActionTemplate/additionalType>
+  a sh:PropertyShape ;
+  rdfs:label "additionalType" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/additionalType> .
+
+<https://linked.cm/shape/peace-game/ActionTemplate/alternateName>
+  a sh:PropertyShape ;
+  rdfs:label "alternateName" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/alternateName> .
+
+<https://linked.cm/shape/peace-game/ActionTemplate/cycleDuration>
+  a sh:PropertyShape ;
+  rdfs:label "cycleDuration" ;
+  sh:datatype xsd:duration ;
+  sh:description "Recurring cycle length in days" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/cycleDuration> .
+
+<https://linked.cm/shape/peace-game/ActionTemplate/cycleSetTime>
+  a sh:PropertyShape ;
+  rdfs:label "cycleSetTime" ;
+  sh:description "When recurring cycle was established" ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/cycleSetTime> .
+
+<https://linked.cm/shape/peace-game/ActionTemplate/disambiguatingDescription>
+  a sh:PropertyShape ;
+  rdfs:label "disambiguatingDescription" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/disambiguatingDescription> .
+
+<https://linked.cm/shape/peace-game/ActionTemplate/estimatedCo2Reduction>
+  a sh:PropertyShape ;
+  rdfs:label "estimatedCo2Reduction" ;
+  sh:datatype xsd:integer ;
+  sh:description "CO2 reduction in kg" ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/estimatedCo2Reduction> .
+
+<https://linked.cm/shape/peace-game/ActionTemplate/estimatedCost>
+  a sh:PropertyShape ;
+  rdfs:label "estimatedCost" ;
+  sh:datatype xsd:integer ;
+  sh:description "Expected monetary cost in dollars" ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/estimatedCost> .
+
+<https://linked.cm/shape/peace-game/ActionTemplate/estimatedTimeMax>
+  a sh:PropertyShape ;
+  rdfs:label "estimatedTimeMax" ;
+  sh:datatype xsd:duration ;
+  sh:description "Estimated maximum time to complete an action in minutes" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/estimatedTimeMax> .
+
+<https://linked.cm/shape/peace-game/ActionTemplate/estimatedTimeMin>
+  a sh:PropertyShape ;
+  rdfs:label "estimatedTimeMin" ;
+  sh:datatype xsd:duration ;
+  sh:description "Estimated time to complete an action in minutes" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/estimatedTimeMin> .
+
+<https://linked.cm/shape/peace-game/ActionTemplate/isBonus>
+  a sh:PropertyShape ;
+  rdfs:label "isBonus" ;
+  sh:datatype xsd:boolean ;
+  sh:description "Flag for an Optional extra action beyond required actions for topic." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/isBonus> .
+
+<https://linked.cm/shape/peace-game/ActionTemplate/isCustom>
+  a sh:PropertyShape ;
+  rdfs:label "isCustom" ;
+  sh:datatype xsd:boolean ;
+  sh:description "User-created vs system template for an action under a topic." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/isCustom> .
+
+<https://linked.cm/shape/peace-game/ActionTemplate/materials>
+  a sh:PropertyShape ;
+  rdfs:label "materials" ;
+  sh:description "Physical items required to compleate the action." ;
+  sh:node <https://linked.cm/shape/schema/Thing> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/material> .
+
+<https://linked.cm/shape/peace-game/ActionTemplate/points>
+  a sh:PropertyShape ;
+  rdfs:label "points" ;
+  sh:datatype xsd:integer ;
+  sh:description "Legacy: point value (system now counts actions instead)" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/points> .
+
+<https://linked.cm/shape/peace-game/ActionTemplate/priority>
+  a sh:PropertyShape ;
+  rdfs:label "priority" ;
+  sh:datatype xsd:boolean ;
+  sh:description "High priority action flag" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/priority> .
+
+<https://linked.cm/shape/peace-game/ActionTemplate/resources>
+  a sh:PropertyShape ;
+  rdfs:label "resources" ;
+  sh:description "Information resources, guides, local businesses, purchaese links etc." ;
+  sh:node <https://linked.cm/shape/peace-game/Resource> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/resource> .
+
+<https://linked.cm/shape/peace-game/ActionTemplate/timeDescription>
+  a sh:PropertyShape ;
+  rdfs:label "timeDescription" ;
+  sh:datatype xsd:string ;
+  sh:description "Human-readable time requirements explanation" ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/timeDescription> .
+
+<https://linked.cm/shape/peace-game/ActionTemplate/url>
+  a sh:PropertyShape ;
+  rdfs:label "url" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/url> .
+
+<https://linked.cm/shape/peace-game/ActionTotal>
+  a sh:NodeShape ;
+  rdfs:comment "A player's total count of actions for a topic & team. Links to UserAccount, not the Player itself. Has team relationships, medal achievements and optional uploaded images for this topic. (score, points, achievement)" ;
+  sh:property <https://linked.cm/shape/peace-game/ActionTotal/action> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionTotal/creator> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionTotal/event> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionTotal/images> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionTotal/medal> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionTotal/score> ;
+  sh:property <https://linked.cm/shape/peace-game/ActionTotal/team> ;
+  sh:targetClass <https://linked.cm/ont/irlcg/ActionTotal> .
+
+<https://linked.cm/shape/peace-game/ActionTotal/action>
+  a sh:PropertyShape ;
+  rdfs:label "action" ;
+  sh:description "Action this score is associated with." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/peace-game/Action> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/action> .
+
+<https://linked.cm/shape/peace-game/ActionTotal/creator>
+  a sh:PropertyShape ;
+  rdfs:label "creator" ;
+  sh:description "Player who this action count belongs to." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/sioc/UserAccount> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <http://rdfs.org/sioc/ns#has_creator> .
+
+<https://linked.cm/shape/peace-game/ActionTotal/event>
+  a sh:PropertyShape ;
+  rdfs:label "event" ;
+  sh:description "Event context for this action total. Links to the Event this score belongs to." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/peace-game/Event> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/event> .
+
+<https://linked.cm/shape/peace-game/ActionTotal/images>
+  a sh:PropertyShape ;
+  rdfs:label "images" ;
+  sh:node <https://linked.cm/shape/schema/ImageObject> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/hasImage> .
+
+<https://linked.cm/shape/peace-game/ActionTotal/medal>
+  a sh:PropertyShape ;
+  rdfs:label "medal" ;
+  sh:datatype xsd:integer ;
+  sh:description "The type of medal (1= Bronze, 2= Silver, 3= Gold)." ;
+  sh:in <https://linked.cm/shape/peace-game/ActionTotal/medal/in/0> ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:maxInclusive "3"^^xsd:integer ;
+  sh:minInclusive "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/medal> .
+
+<https://linked.cm/shape/peace-game/ActionTotal/medal/in/0>
+  a rdf:List ;
+  rdf:first "1"^^xsd:integer ;
+  rdf:rest <https://linked.cm/shape/peace-game/ActionTotal/medal/in/1> .
+
+<https://linked.cm/shape/peace-game/ActionTotal/medal/in/1>
+  a rdf:List ;
+  rdf:first "2"^^xsd:integer ;
+  rdf:rest <https://linked.cm/shape/peace-game/ActionTotal/medal/in/2> .
+
+<https://linked.cm/shape/peace-game/ActionTotal/medal/in/2>
+  a rdf:List ;
+  rdf:first "3"^^xsd:integer ;
+  rdf:rest rdf:nil .
+
+<https://linked.cm/shape/peace-game/ActionTotal/score>
+  a sh:PropertyShape ;
+  rdfs:label "score" ;
+  sh:datatype xsd:integer ;
+  sh:description "The total action count for the topic. Can be recalculated by looking at all the individual GameActions of the user for this topic" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/score> .
+
+<https://linked.cm/shape/peace-game/ActionTotal/team>
+  a sh:PropertyShape ;
+  rdfs:label "team" ;
+  sh:description "Team context for this action total." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/peace-game/Team> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/team> .
+
+<https://linked.cm/shape/peace-game/Alliance>
+  a sh:NodeShape ;
+  rdfs:comment "Portable base profile for a consensual reified alliance between participants." ;
+  sh:targetClass <https://linked.cm/ont/irlcg/Alliance> .
+
+<https://linked.cm/shape/peace-game/AudioHistory>
+  a sh:NodeShape ;
+  rdfs:comment "A user-scoped audio playback history record containing resume state and heard-track flags for one action/program/language combination." ;
+  sh:property <https://linked.cm/shape/peace-game/AudioHistory/action> ;
+  sh:property <https://linked.cm/shape/peace-game/AudioHistory/activeTrackKey> ;
+  sh:property <https://linked.cm/shape/peace-game/AudioHistory/creator> ;
+  sh:property <https://linked.cm/shape/peace-game/AudioHistory/currentTimeSeconds> ;
+  sh:property <https://linked.cm/shape/peace-game/AudioHistory/heardTracksJson> ;
+  sh:property <https://linked.cm/shape/peace-game/AudioHistory/language> ;
+  sh:property <https://linked.cm/shape/peace-game/AudioHistory/programKey> ;
+  sh:property <https://linked.cm/shape/peace-game/AudioHistory/updatedAt> ;
+  sh:targetClass <https://linked.cm/ont/irlcg/AudioHistory> ;
+  core:isExtending <https://linked.cm/shape/schema/Thing> .
+
+<https://linked.cm/shape/peace-game/AudioHistory/action>
+  a sh:PropertyShape ;
+  rdfs:label "action" ;
+  sh:description "Action this audio history belongs to." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/peace-game/Action> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/action> .
+
+<https://linked.cm/shape/peace-game/AudioHistory/activeTrackKey>
+  a sh:PropertyShape ;
+  rdfs:label "activeTrackKey" ;
+  sh:description "Track key to resume from." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/activeTrackKey> .
+
+<https://linked.cm/shape/peace-game/AudioHistory/creator>
+  a sh:PropertyShape ;
+  rdfs:label "creator" ;
+  sh:description "Account that owns this audio history record." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/sioc/UserAccount> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <http://rdfs.org/sioc/ns#has_creator> .
+
+<https://linked.cm/shape/peace-game/AudioHistory/currentTimeSeconds>
+  a sh:PropertyShape ;
+  rdfs:label "currentTimeSeconds" ;
+  sh:datatype xsd:integer ;
+  sh:description "Playback position in seconds for the active track." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/currentTimeSeconds> .
+
+<https://linked.cm/shape/peace-game/AudioHistory/heardTracksJson>
+  a sh:PropertyShape ;
+  rdfs:label "heardTracksJson" ;
+  sh:description "Serialized heard-track completion map keyed by stable trackKey." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/heardTracksJson> .
+
+<https://linked.cm/shape/peace-game/AudioHistory/language>
+  a sh:PropertyShape ;
+  rdfs:label "language" ;
+  sh:description "Language variant this history applies to." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/language> .
+
+<https://linked.cm/shape/peace-game/AudioHistory/programKey>
+  a sh:PropertyShape ;
+  rdfs:label "programKey" ;
+  sh:description "Stable program identifier for the playlist." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/programKey> .
+
+<https://linked.cm/shape/peace-game/AudioHistory/updatedAt>
+  a sh:PropertyShape ;
+  rdfs:label "updatedAt" ;
+  sh:datatype xsd:dateTime ;
+  sh:description "Server-authored timestamp for the last merged update." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/updatedAt> .
+
+<https://linked.cm/shape/peace-game/Block>
+  a sh:NodeShape ;
+  rdfs:comment "A city block or neighborhood subdivision. Represents urban areas with containment relationships to neighborhoods and place properties. (block, district, area)" ;
+  sh:property <https://linked.cm/shape/peace-game/Block/containedInPlace> ;
+  sh:targetClass <https://linked.cm/ont/irlcg/Block> ;
+  core:isExtending <https://linked.cm/shape/schema/Place> .
+
+<https://linked.cm/shape/peace-game/Block/containedInPlace>
+  a sh:PropertyShape ;
+  rdfs:label "containedInPlace" ;
+  sh:description "The neighborhood this block is part of" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/peace-game/Neighbourhood> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <http://schema.org/containedInPlace> .
+
+<https://linked.cm/shape/peace-game/CheckIn>
+  a sh:NodeShape ;
+  rdfs:comment "Portable raw arrival observation. It never creates credited time or impact by itself." ;
+  sh:targetClass <https://linked.cm/ont/irlcg/CheckIn> ;
+  core:isExtending <https://linked.cm/shape/schema/Action> .
+
+<https://linked.cm/shape/peace-game/CheckOut>
+  a sh:NodeShape ;
+  rdfs:comment "Portable raw departure observation. It never creates credited time or impact by itself." ;
+  sh:targetClass <https://linked.cm/ont/irlcg/CheckOut> ;
+  core:isExtending <https://linked.cm/shape/schema/Action> .
+
+<https://linked.cm/shape/peace-game/Event>
+  a sh:NodeShape ;
+  rdfs:comment "A unique kind of team created for specific events with start and end dates. Represents event-based teams with attendance tracking and time-bound participation. (event, event team)" ;
+  sh:property <https://linked.cm/shape/peace-game/Event/actions> ;
+  sh:property <https://linked.cm/shape/peace-game/Event/allowTeamSelection> ;
+  sh:property <https://linked.cm/shape/peace-game/Event/attendance> ;
+  sh:property <https://linked.cm/shape/peace-game/Event/attendanceHome> ;
+  sh:property <https://linked.cm/shape/peace-game/Event/attendanceInPerson> ;
+  sh:property <https://linked.cm/shape/peace-game/Event/defaultTeam> ;
+  sh:property <https://linked.cm/shape/peace-game/Event/eventLogo> ;
+  sh:property <https://linked.cm/shape/peace-game/Event/isEventMode> ;
+  sh:property <https://linked.cm/shape/peace-game/Event/pinned> ;
+  sh:property <https://linked.cm/shape/peace-game/Event/purpleTheme> ;
+  sh:property <https://linked.cm/shape/peace-game/Event/route> ;
+  sh:property <https://linked.cm/shape/peace-game/Event/showPeacegameLogo> ;
+  sh:targetClass <https://linked.cm/ont/irlcg/Event> ;
+  core:isExtending <https://linked.cm/shape/schema/Event> .
+
+<https://linked.cm/shape/peace-game/Event/actions>
+  a sh:PropertyShape ;
+  rdfs:label "actions" ;
+  sh:node <https://linked.cm/shape/peace-game/Action> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/action> .
+
+<https://linked.cm/shape/peace-game/Event/allowTeamSelection>
+  a sh:PropertyShape ;
+  rdfs:label "allowTeamSelection" ;
+  sh:datatype xsd:boolean ;
+  sh:description "Controls whether event registration can show a team selector. When enabled, signup may choose the default team or another team already associated with the event." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/allowTeamSelection> .
+
+<https://linked.cm/shape/peace-game/Event/attendance>
+  a sh:PropertyShape ;
+  rdfs:label "attendance" ;
+  sh:datatype xsd:string ;
+  sh:description "Indicates if this event is in person (at a physical location) or from home (online)." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/attendance> .
+
+<https://linked.cm/shape/peace-game/Event/attendanceHome>
+  a sh:PropertyShape ;
+  rdfs:label "attendanceHome" ;
+  sh:datatype xsd:boolean ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/attendanceHome> .
+
+<https://linked.cm/shape/peace-game/Event/attendanceInPerson>
+  a sh:PropertyShape ;
+  rdfs:label "attendanceInPerson" ;
+  sh:datatype xsd:boolean ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/attendanceInPerson> .
+
+<https://linked.cm/shape/peace-game/Event/defaultTeam>
+  a sh:PropertyShape ;
+  rdfs:label "defaultTeam" ;
+  sh:class <https://linked.cm/ont/irlcg/Team> ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/schema/Organization> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/defaultTeam> .
+
+<https://linked.cm/shape/peace-game/Event/eventLogo>
+  a sh:PropertyShape ;
+  rdfs:label "eventLogo" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/schema/ImageObject> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/eventLogo> .
+
+<https://linked.cm/shape/peace-game/Event/isEventMode>
+  a sh:PropertyShape ;
+  rdfs:label "isEventMode" ;
+  sh:datatype xsd:boolean ;
+  sh:description "Event mode: true = simplified menu, event totals, event gameboard; false = full menu, regular totals." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/isEventMode> .
+
+<https://linked.cm/shape/peace-game/Event/pinned>
+  a sh:PropertyShape ;
+  rdfs:label "pinned" ;
+  sh:datatype xsd:boolean ;
+  sh:description "Pins this event to the top of quick-event lists." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/pinned> .
+
+<https://linked.cm/shape/peace-game/Event/purpleTheme>
+  a sh:PropertyShape ;
+  rdfs:label "purpleTheme" ;
+  sh:datatype xsd:boolean ;
+  sh:description "Uses the purple featured-event card theme." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/purpleTheme> .
+
+<https://linked.cm/shape/peace-game/Event/route>
+  a sh:PropertyShape ;
+  rdfs:label "route" ;
+  sh:datatype xsd:string ;
+  sh:description "Optional application route opened by this event card instead of registration." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/route> .
+
+<https://linked.cm/shape/peace-game/Event/showPeacegameLogo>
+  a sh:PropertyShape ;
+  rdfs:label "showPeacegameLogo" ;
+  sh:datatype xsd:boolean ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/showPeacegameLogo> .
+
+<https://linked.cm/shape/peace-game/EventTeam>
+  a sh:NodeShape ;
+  rdfs:comment "A unique kind of team created for specific events with start and end dates. Represents event-based teams with attendance tracking and time-bound participation. (event, event team)" ;
+  sh:property <https://linked.cm/shape/peace-game/EventTeam/actions> ;
+  sh:property <https://linked.cm/shape/peace-game/EventTeam/attendance> ;
+  sh:property <https://linked.cm/shape/peace-game/EventTeam/attendanceHome> ;
+  sh:property <https://linked.cm/shape/peace-game/EventTeam/attendanceInPerson> ;
+  sh:property <https://linked.cm/shape/peace-game/EventTeam/endDate> ;
+  sh:property <https://linked.cm/shape/peace-game/EventTeam/eventLogo> ;
+  sh:property <https://linked.cm/shape/peace-game/EventTeam/showPeacegameLogo> ;
+  sh:property <https://linked.cm/shape/peace-game/EventTeam/startDate> ;
+  sh:targetClass <https://linked.cm/ont/irlcg/EventTeam> ;
+  core:isExtending <https://linked.cm/shape/peace-game/Team> .
+
+<https://linked.cm/shape/peace-game/EventTeam/actions>
+  a sh:PropertyShape ;
+  rdfs:label "actions" ;
+  sh:node <https://linked.cm/shape/peace-game/Action> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/action> .
+
+<https://linked.cm/shape/peace-game/EventTeam/attendance>
+  a sh:PropertyShape ;
+  rdfs:label "attendance" ;
+  sh:datatype xsd:string ;
+  sh:description "Indicates if this event is in person (at a physical location) or from home (online)." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/attendance> .
+
+<https://linked.cm/shape/peace-game/EventTeam/attendanceHome>
+  a sh:PropertyShape ;
+  rdfs:label "attendanceHome" ;
+  sh:datatype xsd:boolean ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/attendanceHome> .
+
+<https://linked.cm/shape/peace-game/EventTeam/attendanceInPerson>
+  a sh:PropertyShape ;
+  rdfs:label "attendanceInPerson" ;
+  sh:datatype xsd:boolean ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/attendanceInPerson> .
+
+<https://linked.cm/shape/peace-game/EventTeam/endDate>
+  a sh:PropertyShape ;
+  rdfs:label "endDate" ;
+  sh:datatype xsd:dateTime ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/endDate> .
+
+<https://linked.cm/shape/peace-game/EventTeam/eventLogo>
+  a sh:PropertyShape ;
+  rdfs:label "eventLogo" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/schema/ImageObject> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/eventLogo> .
+
+<https://linked.cm/shape/peace-game/EventTeam/showPeacegameLogo>
+  a sh:PropertyShape ;
+  rdfs:label "showPeacegameLogo" ;
+  sh:datatype xsd:boolean ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/showPeacegameLogo> .
+
+<https://linked.cm/shape/peace-game/EventTeam/startDate>
+  a sh:PropertyShape ;
+  rdfs:label "startDate" ;
+  sh:datatype xsd:dateTime ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/startDate> .
+
+<https://linked.cm/shape/peace-game/FirstLevelAdministrativeArea>
+  a sh:NodeShape ;
+  rdfs:comment "A first-level administrative division like a state or province. Represents major administrative areas with containment relationships to second-level areas. (state, province, region)" ;
+  sh:property <https://linked.cm/shape/peace-game/FirstLevelAdministrativeArea/containedInPlace> ;
+  sh:targetClass <https://linked.cm/ont/irlcg/FirstLevelAdministrativeArea> ;
+  core:isExtending <https://linked.cm/shape/schema/AdministrativeArea> .
+
+<https://linked.cm/shape/peace-game/FirstLevelAdministrativeArea/containedInPlace>
+  a sh:PropertyShape ;
+  rdfs:label "containedInPlace" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/peace-game/SecondLevelAdministrativeArea> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <http://schema.org/containedInPlace> .
+
+<https://linked.cm/shape/peace-game/GameAction>
+  a sh:NodeShape ;
+  rdfs:comment "A player's submission of points for completing a specific action within a topic/action. Has quantity of actions, the team, and action template (using the 'object' property) relationships. (submission, score, entry)" ;
+  sh:property <https://linked.cm/shape/peace-game/GameAction/actionStatus> ;
+  sh:property <https://linked.cm/shape/peace-game/GameAction/additionalType> ;
+  sh:property <https://linked.cm/shape/peace-game/GameAction/alternateName> ;
+  sh:property <https://linked.cm/shape/peace-game/GameAction/description> ;
+  sh:property <https://linked.cm/shape/peace-game/GameAction/disambiguatingDescription> ;
+  sh:property <https://linked.cm/shape/peace-game/GameAction/endTime> ;
+  sh:property <https://linked.cm/shape/peace-game/GameAction/identifier> ;
+  sh:property <https://linked.cm/shape/peace-game/GameAction/image> ;
+  sh:property <https://linked.cm/shape/peace-game/GameAction/location> ;
+  sh:property <https://linked.cm/shape/peace-game/GameAction/name> ;
+  sh:property <https://linked.cm/shape/peace-game/GameAction/object> ;
+  sh:property <https://linked.cm/shape/peace-game/GameAction/participant> ;
+  sh:property <https://linked.cm/shape/peace-game/GameAction/quantity> ;
+  sh:property <https://linked.cm/shape/peace-game/GameAction/startTime> ;
+  sh:property <https://linked.cm/shape/peace-game/GameAction/team> ;
+  sh:property <https://linked.cm/shape/peace-game/GameAction/topic> ;
+  sh:property <https://linked.cm/shape/peace-game/GameAction/url> ;
+  sh:targetClass <https://linked.cm/ont/irlcg/GameAction> ;
+  core:isExtending <https://linked.cm/shape/schema/PlayAction> .
+
+<https://linked.cm/shape/peace-game/GameAction/actionStatus>
+  a sh:PropertyShape ;
+  rdfs:label "actionStatus" ;
+  sh:datatype xsd:integer ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/actionStatus> .
+
+<https://linked.cm/shape/peace-game/GameAction/additionalType>
+  a sh:PropertyShape ;
+  rdfs:label "additionalType" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/additionalType> .
+
+<https://linked.cm/shape/peace-game/GameAction/alternateName>
+  a sh:PropertyShape ;
+  rdfs:label "alternateName" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/alternateName> .
+
+<https://linked.cm/shape/peace-game/GameAction/description>
+  a sh:PropertyShape ;
+  rdfs:label "description" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/description> .
+
+<https://linked.cm/shape/peace-game/GameAction/disambiguatingDescription>
+  a sh:PropertyShape ;
+  rdfs:label "disambiguatingDescription" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/disambiguatingDescription> .
+
+<https://linked.cm/shape/peace-game/GameAction/endTime>
+  a sh:PropertyShape ;
+  rdfs:label "endTime" ;
+  sh:datatype xsd:dateTime ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/endTime> .
+
+<https://linked.cm/shape/peace-game/GameAction/identifier>
+  a sh:PropertyShape ;
+  rdfs:label "identifier" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/identifier> .
+
+<https://linked.cm/shape/peace-game/GameAction/image>
+  a sh:PropertyShape ;
+  rdfs:label "image" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/schema/ImageObject> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <http://schema.org/image> ;
+  core:contains "true"^^xsd:boolean .
+
+<https://linked.cm/shape/peace-game/GameAction/location>
+  a sh:PropertyShape ;
+  rdfs:label "location" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/schema/Place> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <http://schema.org/location> .
+
+<https://linked.cm/shape/peace-game/GameAction/name>
+  a sh:PropertyShape ;
+  rdfs:label "name" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/name> .
+
+<https://linked.cm/shape/peace-game/GameAction/object>
+  a sh:PropertyShape ;
+  rdfs:label "object" ;
+  sh:description "Action template this action fulfills" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/schema/Thing> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <http://schema.org/object> .
+
+<https://linked.cm/shape/peace-game/GameAction/participant>
+  a sh:PropertyShape ;
+  rdfs:label "participant" ;
+  sh:node <https://linked.cm/shape/schema/Person> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <http://schema.org/participant> .
+
+<https://linked.cm/shape/peace-game/GameAction/quantity>
+  a sh:PropertyShape ;
+  rdfs:label "quantity" ;
+  sh:datatype xsd:integer ;
+  sh:description "Number of action(s) completed" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:maxInclusive "1000"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/quantity> .
+
+<https://linked.cm/shape/peace-game/GameAction/startTime>
+  a sh:PropertyShape ;
+  rdfs:label "startTime" ;
+  sh:datatype xsd:dateTime ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/startTime> .
+
+<https://linked.cm/shape/peace-game/GameAction/team>
+  a sh:PropertyShape ;
+  rdfs:label "team" ;
+  sh:description "Team the user was in when they completed the action" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/peace-game/Team> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/team> .
+
+<https://linked.cm/shape/peace-game/GameAction/topic>
+  a sh:PropertyShape ;
+  rdfs:label "topic" ;
+  sh:description "Topic/Action this action fulfills" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/peace-game/Topic> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/topic> .
+
+<https://linked.cm/shape/peace-game/GameAction/url>
+  a sh:PropertyShape ;
+  rdfs:label "url" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/url> .
+
+<https://linked.cm/shape/peace-game/Household>
+  a sh:NodeShape ;
+  rdfs:comment "Residential unit with ownership status and living arrangements (household, home, family, residence, dwelling)" ;
+  sh:property <https://linked.cm/shape/peace-game/Household/accommodations> ;
+  sh:property <https://linked.cm/shape/peace-game/Household/ownership> ;
+  sh:targetClass <https://linked.cm/ont/irlcg/Household> .
+
+<https://linked.cm/shape/peace-game/Household/accommodations>
+  a sh:PropertyShape ;
+  rdfs:label "accommodations" ;
+  sh:description "Physical housing units associated with household" ;
+  sh:node <https://linked.cm/shape/schema/Accommodation> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/accommodation> .
+
+<https://linked.cm/shape/peace-game/Household/ownership>
+  a sh:PropertyShape ;
+  rdfs:label "ownership" ;
+  sh:description "Housing tenure (0=owned, 1=rented)" ;
+  sh:in <https://linked.cm/shape/peace-game/Household/ownership/in/0> ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/ownership> .
+
+<https://linked.cm/shape/peace-game/Household/ownership/in/0>
+  a rdf:List ;
+  rdf:first "0"^^xsd:integer ;
+  rdf:rest <https://linked.cm/shape/peace-game/Household/ownership/in/1> .
+
+<https://linked.cm/shape/peace-game/Household/ownership/in/1>
+  a rdf:List ;
+  rdf:first "1"^^xsd:integer ;
+  rdf:rest rdf:nil .
+
+<https://linked.cm/shape/peace-game/Invite>
+  a sh:NodeShape ;
+  rdfs:comment "Portable invitation fact. Recognition and downstream attribution remain application policy." ;
+  sh:targetClass <https://linked.cm/ont/irlcg/Invite> ;
+  core:isExtending <https://linked.cm/shape/schema/Action> .
+
+<https://linked.cm/shape/peace-game/Meeting>
+  a sh:NodeShape ;
+  rdfs:comment "A team meeting event. Represents scheduled gatherings with meeting type (in person or online). (gathering, session, assembly)" ;
+  sh:property <https://linked.cm/shape/peace-game/Meeting/additionalType> ;
+  sh:property <https://linked.cm/shape/peace-game/Meeting/alternateName> ;
+  sh:property <https://linked.cm/shape/peace-game/Meeting/attendees> ;
+  sh:property <https://linked.cm/shape/peace-game/Meeting/disambiguatingDescription> ;
+  sh:property <https://linked.cm/shape/peace-game/Meeting/identifier> ;
+  sh:property <https://linked.cm/shape/peace-game/Meeting/image> ;
+  sh:property <https://linked.cm/shape/peace-game/Meeting/location> ;
+  sh:property <https://linked.cm/shape/peace-game/Meeting/meetingType> ;
+  sh:property <https://linked.cm/shape/peace-game/Meeting/superEvent> ;
+  sh:property <https://linked.cm/shape/peace-game/Meeting/url> ;
+  sh:targetClass <https://linked.cm/ont/irlcg/Meeting> ;
+  core:isExtending <https://linked.cm/shape/schema/Event> .
+
+<https://linked.cm/shape/peace-game/Meeting/additionalType>
+  a sh:PropertyShape ;
+  rdfs:label "additionalType" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/additionalType> .
+
+<https://linked.cm/shape/peace-game/Meeting/alternateName>
+  a sh:PropertyShape ;
+  rdfs:label "alternateName" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/alternateName> .
+
+<https://linked.cm/shape/peace-game/Meeting/attendees>
+  a sh:PropertyShape ;
+  rdfs:label "attendees" ;
+  sh:node <https://linked.cm/shape/schema/Person> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <http://schema.org/attendee> .
+
+<https://linked.cm/shape/peace-game/Meeting/disambiguatingDescription>
+  a sh:PropertyShape ;
+  rdfs:label "disambiguatingDescription" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/disambiguatingDescription> .
+
+<https://linked.cm/shape/peace-game/Meeting/identifier>
+  a sh:PropertyShape ;
+  rdfs:label "identifier" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/identifier> .
+
+<https://linked.cm/shape/peace-game/Meeting/image>
+  a sh:PropertyShape ;
+  rdfs:label "image" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/schema/ImageObject> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <http://schema.org/image> ;
+  core:contains "true"^^xsd:boolean .
+
+<https://linked.cm/shape/peace-game/Meeting/location>
+  a sh:PropertyShape ;
+  rdfs:label "location" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/schema/Place> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <http://schema.org/location> .
+
+<https://linked.cm/shape/peace-game/Meeting/meetingType>
+  a sh:PropertyShape ;
+  rdfs:label "meetingType" ;
+  sh:description "Meeting format (inPerson, online, hybrid)" ;
+  sh:in <https://linked.cm/shape/peace-game/Meeting/meetingType/in/0> ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/meetingType> .
+
+<https://linked.cm/shape/peace-game/Meeting/meetingType/in/0>
+  a rdf:List ;
+  rdf:first "inPerson" ;
+  rdf:rest <https://linked.cm/shape/peace-game/Meeting/meetingType/in/1> .
+
+<https://linked.cm/shape/peace-game/Meeting/meetingType/in/1>
+  a rdf:List ;
+  rdf:first "online" ;
+  rdf:rest <https://linked.cm/shape/peace-game/Meeting/meetingType/in/2> .
+
+<https://linked.cm/shape/peace-game/Meeting/meetingType/in/2>
+  a rdf:List ;
+  rdf:first "hybrid" ;
+  rdf:rest rdf:nil .
+
+<https://linked.cm/shape/peace-game/Meeting/superEvent>
+  a sh:PropertyShape ;
+  rdfs:label "superEvent" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/schema/Event> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <http://schema.org/superEvent> .
+
+<https://linked.cm/shape/peace-game/Meeting/url>
+  a sh:PropertyShape ;
+  rdfs:label "url" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/url> .
+
+<https://linked.cm/shape/peace-game/Mentorship>
+  a sh:NodeShape ;
+  rdfs:comment "Portable base profile for a consensual directional mentorship relationship." ;
+  sh:targetClass <https://linked.cm/ont/irlcg/Mentorship> .
+
+<https://linked.cm/shape/peace-game/Mission>
+  a sh:NodeShape ;
+  rdfs:comment "Portable base profile for a goal or commitment evaluated from linked participation facts." ;
+  sh:targetClass <https://linked.cm/ont/irlcg/Mission> .
+
+<https://linked.cm/shape/peace-game/Neighbourhood>
+  a sh:NodeShape ;
+  rdfs:comment "A neighborhood or local community area. Represents residential districts with containment relationships to administrative areas and place properties. (neighborhood, community, district)" ;
+  sh:property <https://linked.cm/shape/peace-game/Neighbourhood/containedInPlace> ;
+  sh:targetClass <https://linked.cm/ont/irlcg/Neighbourhood> ;
+  core:isExtending <https://linked.cm/shape/schema/Place> .
+
+<https://linked.cm/shape/peace-game/Neighbourhood/containedInPlace>
+  a sh:PropertyShape ;
+  rdfs:label "containedInPlace" ;
+  sh:description "Parent administrative area (state, province, region)" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/peace-game/FirstLevelAdministrativeArea> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <http://schema.org/containedInPlace> .
+
+<https://linked.cm/shape/peace-game/OnceScoreAlgorithm>
+  a sh:NodeShape ;
+  rdfs:comment "A scoring algorithm that awards the highest medal that the user has submitted points for at least once. Has ActionOption relationships for bronze, silver, and gold medals. (medal scoring, template-based, algorithm)" ;
+  sh:property <https://linked.cm/shape/peace-game/OnceScoreAlgorithm/bronzeTemplate> ;
+  sh:property <https://linked.cm/shape/peace-game/OnceScoreAlgorithm/goldTemplate> ;
+  sh:property <https://linked.cm/shape/peace-game/OnceScoreAlgorithm/silverTemplate> ;
+  sh:targetClass <https://linked.cm/ont/irlcg/OnceScoreAlgorithm> ;
+  core:isExtending <https://linked.cm/shape/peace-game/ScoreConfiguration> .
+
+<https://linked.cm/shape/peace-game/OnceScoreAlgorithm/bronzeTemplate>
+  a sh:PropertyShape ;
+  rdfs:label "bronzeTemplate" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/peace-game/ActionOption> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/bronzeTemplate> .
+
+<https://linked.cm/shape/peace-game/OnceScoreAlgorithm/goldTemplate>
+  a sh:PropertyShape ;
+  rdfs:label "goldTemplate" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/peace-game/ActionOption> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/goldTemplate> .
+
+<https://linked.cm/shape/peace-game/OnceScoreAlgorithm/silverTemplate>
+  a sh:PropertyShape ;
+  rdfs:label "silverTemplate" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/peace-game/ActionOption> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/silverTemplate> .
+
+<https://linked.cm/shape/peace-game/Opportunity>
+  a sh:NodeShape ;
+  rdfs:comment "Portable base profile for a public call for participation. Ranking and matching policy are not part of this Shape." ;
+  sh:targetClass <https://linked.cm/ont/irlcg/Opportunity> .
+
+<https://linked.cm/shape/peace-game/PeaceGameDebrief>
+  a sh:NodeShape ;
+  rdfs:comment "A comprehensive debrief covering all game actions and themes. Represents overall game reflection with creator, team, action relationships and multi-action insights. (game debrief, final review, summary)" ;
+  sh:property <https://linked.cm/shape/peace-game/PeaceGameDebrief/abundanceDebrief1> ;
+  sh:property <https://linked.cm/shape/peace-game/PeaceGameDebrief/action> ;
+  sh:property <https://linked.cm/shape/peace-game/PeaceGameDebrief/additionalType> ;
+  sh:property <https://linked.cm/shape/peace-game/PeaceGameDebrief/alternateName> ;
+  sh:property <https://linked.cm/shape/peace-game/PeaceGameDebrief/cooperationDebrief1> ;
+  sh:property <https://linked.cm/shape/peace-game/PeaceGameDebrief/creator> ;
+  sh:property <https://linked.cm/shape/peace-game/PeaceGameDebrief/description> ;
+  sh:property <https://linked.cm/shape/peace-game/PeaceGameDebrief/disambiguatingDescription> ;
+  sh:property <https://linked.cm/shape/peace-game/PeaceGameDebrief/empowermentDebrief1> ;
+  sh:property <https://linked.cm/shape/peace-game/PeaceGameDebrief/event> ;
+  sh:property <https://linked.cm/shape/peace-game/PeaceGameDebrief/faithDebrief1> ;
+  sh:property <https://linked.cm/shape/peace-game/PeaceGameDebrief/faithDebrief2> ;
+  sh:property <https://linked.cm/shape/peace-game/PeaceGameDebrief/faithDebrief3> ;
+  sh:property <https://linked.cm/shape/peace-game/PeaceGameDebrief/faithDebrief4> ;
+  sh:property <https://linked.cm/shape/peace-game/PeaceGameDebrief/faithDebrief5> ;
+  sh:property <https://linked.cm/shape/peace-game/PeaceGameDebrief/faithDebrief6> ;
+  sh:property <https://linked.cm/shape/peace-game/PeaceGameDebrief/identifier> ;
+  sh:property <https://linked.cm/shape/peace-game/PeaceGameDebrief/image> ;
+  sh:property <https://linked.cm/shape/peace-game/PeaceGameDebrief/loveDebrief1> ;
+  sh:property <https://linked.cm/shape/peace-game/PeaceGameDebrief/name> ;
+  sh:property <https://linked.cm/shape/peace-game/PeaceGameDebrief/onenessDebrief1> ;
+  sh:property <https://linked.cm/shape/peace-game/PeaceGameDebrief/team> ;
+  sh:property <https://linked.cm/shape/peace-game/PeaceGameDebrief/unityDebrief1> ;
+  sh:property <https://linked.cm/shape/peace-game/PeaceGameDebrief/url> ;
+  sh:targetClass <https://linked.cm/ont/irlcg/PeaceGameDebrief> ;
+  core:isExtending <https://linked.cm/shape/schema/Thing> .
+
+<https://linked.cm/shape/peace-game/PeaceGameDebrief/abundanceDebrief1>
+  a sh:PropertyShape ;
+  rdfs:label "abundanceDebrief1" ;
+  sh:description "Debrief response related to abundance topic." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/abundanceDebrief1> .
+
+<https://linked.cm/shape/peace-game/PeaceGameDebrief/action>
+  a sh:PropertyShape ;
+  rdfs:label "action" ;
+  sh:description "Optional primary action context. The overall Peace Game Debrief covers all actions." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/peace-game/Action> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/action> .
+
+<https://linked.cm/shape/peace-game/PeaceGameDebrief/additionalType>
+  a sh:PropertyShape ;
+  rdfs:label "additionalType" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/additionalType> .
+
+<https://linked.cm/shape/peace-game/PeaceGameDebrief/alternateName>
+  a sh:PropertyShape ;
+  rdfs:label "alternateName" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/alternateName> .
+
+<https://linked.cm/shape/peace-game/PeaceGameDebrief/cooperationDebrief1>
+  a sh:PropertyShape ;
+  rdfs:label "cooperationDebrief1" ;
+  sh:description "Debrief response related to cooperation topic." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/cooperationDebrief1> .
+
+<https://linked.cm/shape/peace-game/PeaceGameDebrief/creator>
+  a sh:PropertyShape ;
+  rdfs:label "creator" ;
+  sh:description "Player who wrote the debrief for themselves." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/sioc/UserAccount> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <http://rdfs.org/sioc/ns#has_creator> .
+
+<https://linked.cm/shape/peace-game/PeaceGameDebrief/description>
+  a sh:PropertyShape ;
+  rdfs:label "description" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/description> .
+
+<https://linked.cm/shape/peace-game/PeaceGameDebrief/disambiguatingDescription>
+  a sh:PropertyShape ;
+  rdfs:label "disambiguatingDescription" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/disambiguatingDescription> .
+
+<https://linked.cm/shape/peace-game/PeaceGameDebrief/empowermentDebrief1>
+  a sh:PropertyShape ;
+  rdfs:label "empowermentDebrief1" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/empowermentDebrief1> .
+
+<https://linked.cm/shape/peace-game/PeaceGameDebrief/event>
+  a sh:PropertyShape ;
+  rdfs:label "event" ;
+  sh:description "Event context for this peace game debrief. Links to the Event this debrief belongs to." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/peace-game/Event> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/event> .
+
+<https://linked.cm/shape/peace-game/PeaceGameDebrief/faithDebrief1>
+  a sh:PropertyShape ;
+  rdfs:label "faithDebrief1" ;
+  sh:description "Debrief response related to faith topic." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/faithDebrief1> .
+
+<https://linked.cm/shape/peace-game/PeaceGameDebrief/faithDebrief2>
+  a sh:PropertyShape ;
+  rdfs:label "faithDebrief2" ;
+  sh:description "Debrief response related to faith topic." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/faithDebrief2> .
+
+<https://linked.cm/shape/peace-game/PeaceGameDebrief/faithDebrief3>
+  a sh:PropertyShape ;
+  rdfs:label "faithDebrief3" ;
+  sh:description "Debrief response related to faith topic." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/faithDebrief3> .
+
+<https://linked.cm/shape/peace-game/PeaceGameDebrief/faithDebrief4>
+  a sh:PropertyShape ;
+  rdfs:label "faithDebrief4" ;
+  sh:description "Debrief response related to faith topic." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/faithDebrief4> .
+
+<https://linked.cm/shape/peace-game/PeaceGameDebrief/faithDebrief5>
+  a sh:PropertyShape ;
+  rdfs:label "faithDebrief5" ;
+  sh:description "Debrief response related to faith topic." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/faithDebrief5> .
+
+<https://linked.cm/shape/peace-game/PeaceGameDebrief/faithDebrief6>
+  a sh:PropertyShape ;
+  rdfs:label "faithDebrief6" ;
+  sh:description "Debrief response related to faith topic." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/faithDebrief6> .
+
+<https://linked.cm/shape/peace-game/PeaceGameDebrief/identifier>
+  a sh:PropertyShape ;
+  rdfs:label "identifier" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/identifier> .
+
+<https://linked.cm/shape/peace-game/PeaceGameDebrief/image>
+  a sh:PropertyShape ;
+  rdfs:label "image" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/schema/ImageObject> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <http://schema.org/image> ;
+  core:contains "true"^^xsd:boolean .
+
+<https://linked.cm/shape/peace-game/PeaceGameDebrief/loveDebrief1>
+  a sh:PropertyShape ;
+  rdfs:label "loveDebrief1" ;
+  sh:description "Debrief response related to love topic." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/loveDebrief1> .
+
+<https://linked.cm/shape/peace-game/PeaceGameDebrief/name>
+  a sh:PropertyShape ;
+  rdfs:label "name" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/name> .
+
+<https://linked.cm/shape/peace-game/PeaceGameDebrief/onenessDebrief1>
+  a sh:PropertyShape ;
+  rdfs:label "onenessDebrief1" ;
+  sh:description "Debrief response related to oneness topic." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/onenessDebrief1> .
+
+<https://linked.cm/shape/peace-game/PeaceGameDebrief/team>
+  a sh:PropertyShape ;
+  rdfs:label "team" ;
+  sh:description "Team context for this debrief" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/peace-game/Team> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/team> .
+
+<https://linked.cm/shape/peace-game/PeaceGameDebrief/unityDebrief1>
+  a sh:PropertyShape ;
+  rdfs:label "unityDebrief1" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/unityDebrief1> .
+
+<https://linked.cm/shape/peace-game/PeaceGameDebrief/url>
+  a sh:PropertyShape ;
+  rdfs:label "url" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/url> .
+
+<https://linked.cm/shape/peace-game/Player>
+  a sh:NodeShape ;
+  rdfs:comment "A person who plays this app. Has current team, profile picture and address. Can be ranked by the number of actions they've taken (gamer, participant, user)." ;
+  sh:property <https://linked.cm/shape/peace-game/Player/additionalType> ;
+  sh:property <https://linked.cm/shape/peace-game/Player/alternateName> ;
+  sh:property <https://linked.cm/shape/peace-game/Player/areaServed> ;
+  sh:property <https://linked.cm/shape/peace-game/Player/attendance> ;
+  sh:property <https://linked.cm/shape/peace-game/Player/birthPlace> ;
+  sh:property <https://linked.cm/shape/peace-game/Player/currentTeam> ;
+  sh:property <https://linked.cm/shape/peace-game/Player/description> ;
+  sh:property <https://linked.cm/shape/peace-game/Player/disambiguatingDescription> ;
+  sh:property <https://linked.cm/shape/peace-game/Player/gender> ;
+  sh:property <https://linked.cm/shape/peace-game/Player/hasOccupation> ;
+  sh:property <https://linked.cm/shape/peace-game/Player/hasTakenAction> ;
+  sh:property <https://linked.cm/shape/peace-game/Player/homeLocation> ;
+  sh:property <https://linked.cm/shape/peace-game/Player/honorificPrefix> ;
+  sh:property <https://linked.cm/shape/peace-game/Player/image> ;
+  sh:property <https://linked.cm/shape/peace-game/Player/jobTitle> ;
+  sh:property <https://linked.cm/shape/peace-game/Player/knows> ;
+  sh:property <https://linked.cm/shape/peace-game/Player/name> ;
+  sh:property <https://linked.cm/shape/peace-game/Player/profilePicture2> ;
+  sh:property <https://linked.cm/shape/peace-game/Player/profilePicture3> ;
+  sh:property <https://linked.cm/shape/peace-game/Player/profilePicture4> ;
+  sh:property <https://linked.cm/shape/peace-game/Player/profilePicture5> ;
+  sh:property <https://linked.cm/shape/peace-game/Player/profilePicture6> ;
+  sh:property <https://linked.cm/shape/peace-game/Player/skills> ;
+  sh:property <https://linked.cm/shape/peace-game/Player/url> ;
+  sh:property <https://linked.cm/shape/peace-game/Player/withoutAuthentication> ;
+  sh:targetClass <http://schema.org/Person> ;
+  core:isExtending <https://linked.cm/shape/profile/Person> ;
+  core:sharedTargetClass "true"^^xsd:boolean .
+
+<https://linked.cm/shape/peace-game/Player/additionalType>
+  a sh:PropertyShape ;
+  rdfs:label "additionalType" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/additionalType> .
+
+<https://linked.cm/shape/peace-game/Player/alternateName>
+  a sh:PropertyShape ;
+  rdfs:label "alternateName" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/alternateName> .
+
+<https://linked.cm/shape/peace-game/Player/areaServed>
+  a sh:PropertyShape ;
+  rdfs:label "areaServed" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/schema/Person> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <http://schema.org/areaServed> .
+
+<https://linked.cm/shape/peace-game/Player/attendance>
+  a sh:PropertyShape ;
+  rdfs:label "attendance" ;
+  sh:description "Way the player will attend events, in person or from home" ;
+  sh:in <https://linked.cm/shape/peace-game/Player/attendance/in/0> ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/attendance> .
+
+<https://linked.cm/shape/peace-game/Player/attendance/in/0>
+  a rdf:List ;
+  rdf:first "inPerson" ;
+  rdf:rest <https://linked.cm/shape/peace-game/Player/attendance/in/1> .
+
+<https://linked.cm/shape/peace-game/Player/attendance/in/1>
+  a rdf:List ;
+  rdf:first "home" ;
+  rdf:rest rdf:nil .
+
+<https://linked.cm/shape/peace-game/Player/birthPlace>
+  a sh:PropertyShape ;
+  rdfs:label "birthPlace" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/schema/Place> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <http://schema.org/birthPlace> .
+
+<https://linked.cm/shape/peace-game/Player/currentTeam>
+  a sh:PropertyShape ;
+  rdfs:label "currentTeam" ;
+  sh:description "A player can be a member of multiple teams, this represents the current team they are playing under. They are still a valid member of the other teams. Use Team.members for checking membership." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/peace-game/Team> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/currentTeam> .
+
+<https://linked.cm/shape/peace-game/Player/description>
+  a sh:PropertyShape ;
+  rdfs:label "description" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/description> .
+
+<https://linked.cm/shape/peace-game/Player/disambiguatingDescription>
+  a sh:PropertyShape ;
+  rdfs:label "disambiguatingDescription" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/disambiguatingDescription> .
+
+<https://linked.cm/shape/peace-game/Player/gender>
+  a sh:PropertyShape ;
+  rdfs:label "gender" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/gender> .
+
+<https://linked.cm/shape/peace-game/Player/hasOccupation>
+  a sh:PropertyShape ;
+  rdfs:label "hasOccupation" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/hasOccupation> .
+
+<https://linked.cm/shape/peace-game/Player/hasTakenAction>
+  a sh:PropertyShape ;
+  rdfs:label "hasTakenAction" ;
+  sh:datatype xsd:boolean ;
+  sh:description "True once the Player has made at least one ActionSubmission." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/hasTakenAction> .
+
+<https://linked.cm/shape/peace-game/Player/homeLocation>
+  a sh:PropertyShape ;
+  rdfs:label "homeLocation" ;
+  sh:node <https://linked.cm/shape/schema/Place> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <http://schema.org/homeLocation> .
+
+<https://linked.cm/shape/peace-game/Player/honorificPrefix>
+  a sh:PropertyShape ;
+  rdfs:label "honorificPrefix" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/honorificPrefix> .
+
+<https://linked.cm/shape/peace-game/Player/image>
+  a sh:PropertyShape ;
+  rdfs:label "image" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/schema/ImageObject> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <http://schema.org/image> ;
+  core:contains "true"^^xsd:boolean .
+
+<https://linked.cm/shape/peace-game/Player/jobTitle>
+  a sh:PropertyShape ;
+  rdfs:label "jobTitle" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/jobTitle> .
+
+<https://linked.cm/shape/peace-game/Player/knows>
+  a sh:PropertyShape ;
+  rdfs:label "knows" ;
+  sh:node <https://linked.cm/shape/schema/Person> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <http://schema.org/knows> .
+
+<https://linked.cm/shape/peace-game/Player/name>
+  a sh:PropertyShape ;
+  rdfs:label "name" ;
+  sh:description "Use as optional altnertive name. Is more likely to have a defined givenName and familyName as primary names." ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/name> .
+
+<https://linked.cm/shape/peace-game/Player/profilePicture2>
+  a sh:PropertyShape ;
+  rdfs:label "profilePicture2" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/profile/ProfilePicture> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/profile/hasProfilePicture2> .
+
+<https://linked.cm/shape/peace-game/Player/profilePicture3>
+  a sh:PropertyShape ;
+  rdfs:label "profilePicture3" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/profile/ProfilePicture> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/profile/hasProfilePicture3> .
+
+<https://linked.cm/shape/peace-game/Player/profilePicture4>
+  a sh:PropertyShape ;
+  rdfs:label "profilePicture4" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/profile/ProfilePicture> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/profile/hasProfilePicture4> .
+
+<https://linked.cm/shape/peace-game/Player/profilePicture5>
+  a sh:PropertyShape ;
+  rdfs:label "profilePicture5" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/profile/ProfilePicture> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/profile/hasProfilePicture5> .
+
+<https://linked.cm/shape/peace-game/Player/profilePicture6>
+  a sh:PropertyShape ;
+  rdfs:label "profilePicture6" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/profile/ProfilePicture> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/profile/hasProfilePicture6> .
+
+<https://linked.cm/shape/peace-game/Player/skills>
+  a sh:PropertyShape ;
+  rdfs:label "skills" ;
+  sh:node <https://linked.cm/shape/schema/DefinedTerm> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <http://schema.org/skills> .
+
+<https://linked.cm/shape/peace-game/Player/url>
+  a sh:PropertyShape ;
+  rdfs:label "url" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/url> .
+
+<https://linked.cm/shape/peace-game/Player/withoutAuthentication>
+  a sh:PropertyShape ;
+  rdfs:label "withoutAuthentication" ;
+  sh:datatype xsd:boolean ;
+  sh:description "Player's user account has not been authenticated yet." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/withoutAuthentication> .
+
+<https://linked.cm/shape/peace-game/RSVP>
+  a sh:NodeShape ;
+  rdfs:comment "Portable base profile for a response or commitment to participate in an Event or Mission." ;
+  sh:targetClass <https://linked.cm/ont/irlcg/RSVP> ;
+  core:isExtending <https://linked.cm/shape/schema/JoinAction> .
+
+<https://linked.cm/shape/peace-game/Resource>
+  a sh:NodeShape ;
+  rdfs:comment "Educational content that players can read to learn about the game. Represents learning materials with answer properties and content relationships. (material, guide, content)" ;
+  sh:property <https://linked.cm/shape/peace-game/Resource/additionalType> ;
+  sh:property <https://linked.cm/shape/peace-game/Resource/alternateName> ;
+  sh:property <https://linked.cm/shape/peace-game/Resource/disambiguatingDescription> ;
+  sh:property <https://linked.cm/shape/peace-game/Resource/url> ;
+  sh:targetClass <https://linked.cm/ont/irlcg/Resource> ;
+  core:isExtending <https://linked.cm/shape/schema/Answer> .
+
+<https://linked.cm/shape/peace-game/Resource/additionalType>
+  a sh:PropertyShape ;
+  rdfs:label "additionalType" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/additionalType> .
+
+<https://linked.cm/shape/peace-game/Resource/alternateName>
+  a sh:PropertyShape ;
+  rdfs:label "alternateName" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/alternateName> .
+
+<https://linked.cm/shape/peace-game/Resource/disambiguatingDescription>
+  a sh:PropertyShape ;
+  rdfs:label "disambiguatingDescription" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/disambiguatingDescription> .
+
+<https://linked.cm/shape/peace-game/Resource/url>
+  a sh:PropertyShape ;
+  rdfs:label "url" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/url> .
+
+<https://linked.cm/shape/peace-game/ScoreConfiguration>
+  a sh:NodeShape ;
+  rdfs:comment "A configuration defining how scores are calculated for action. (scoring, algorithm, configuration)" ;
+  sh:targetClass <https://linked.cm/ont/irlcg/ScoreConfiguration> ;
+  core:isExtending <https://linked.cm/shape/schema/Thing> .
+
+<https://linked.cm/shape/peace-game/SecondLevelAdministrativeArea>
+  a sh:NodeShape ;
+  rdfs:comment "A second-level administrative division like a county or district. Represents mid-level administrative areas with containment relationships to third-level areas. (county, district, department)" ;
+  sh:property <https://linked.cm/shape/peace-game/SecondLevelAdministrativeArea/containedInPlace> ;
+  sh:targetClass <https://linked.cm/ont/irlcg/SecondLevelAdministrativeArea> ;
+  core:isExtending <https://linked.cm/shape/schema/AdministrativeArea> .
+
+<https://linked.cm/shape/peace-game/SecondLevelAdministrativeArea/containedInPlace>
+  a sh:PropertyShape ;
+  rdfs:label "containedInPlace" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/peace-game/ThirdLevelAdministrativeArea> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <http://schema.org/containedInPlace> .
+
+<https://linked.cm/shape/peace-game/Team>
+  a sh:NodeShape ;
+  rdfs:comment "A team of players in the peace game. Always has an identifier and team leader, may have a name. Represents game groups with team leaders, meetings, messages, and member management. (group, squad, unit)" ;
+  sh:property <https://linked.cm/shape/peace-game/Team/address> ;
+  sh:property <https://linked.cm/shape/peace-game/Team/attendsEvents> ;
+  sh:property <https://linked.cm/shape/peace-game/Team/email> ;
+  sh:property <https://linked.cm/shape/peace-game/Team/faxNumber> ;
+  sh:property <https://linked.cm/shape/peace-game/Team/founder> ;
+  sh:property <https://linked.cm/shape/peace-game/Team/identifier> ;
+  sh:property <https://linked.cm/shape/peace-game/Team/legalName> ;
+  sh:property <https://linked.cm/shape/peace-game/Team/meetings> ;
+  sh:property <https://linked.cm/shape/peace-game/Team/name> ;
+  sh:property <https://linked.cm/shape/peace-game/Team/nextMeetingDate> ;
+  sh:property <https://linked.cm/shape/peace-game/Team/teamLeader> ;
+  sh:property <https://linked.cm/shape/peace-game/Team/teamLeaderMessage> ;
+  sh:property <https://linked.cm/shape/peace-game/Team/telephone> ;
+  sh:targetClass <https://linked.cm/ont/irlcg/Team> ;
+  core:isExtending <https://linked.cm/shape/schema/Organization> .
+
+<https://linked.cm/shape/peace-game/Team/address>
+  a sh:PropertyShape ;
+  rdfs:label "address" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/address> .
+
+<https://linked.cm/shape/peace-game/Team/attendsEvents>
+  a sh:PropertyShape ;
+  rdfs:label "attendsEvents" ;
+  sh:description "Events that the team attends." ;
+  sh:node <https://linked.cm/shape/peace-game/Event> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/attendsEvents> .
+
+<https://linked.cm/shape/peace-game/Team/email>
+  a sh:PropertyShape ;
+  rdfs:label "email" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/email> .
+
+<https://linked.cm/shape/peace-game/Team/faxNumber>
+  a sh:PropertyShape ;
+  rdfs:label "faxNumber" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/faxNumber> .
+
+<https://linked.cm/shape/peace-game/Team/founder>
+  a sh:PropertyShape ;
+  rdfs:label "founder" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/schema/Person> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <http://schema.org/founder> .
+
+<https://linked.cm/shape/peace-game/Team/identifier>
+  a sh:PropertyShape ;
+  rdfs:label "identifier" ;
+  sh:datatype xsd:string ;
+  sh:description "The identifier of this team. Every team has an identifier that can be used as a team number or name." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/identifier> .
+
+<https://linked.cm/shape/peace-game/Team/legalName>
+  a sh:PropertyShape ;
+  rdfs:label "legalName" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/legalName> .
+
+<https://linked.cm/shape/peace-game/Team/meetings>
+  a sh:PropertyShape ;
+  rdfs:label "meetings" ;
+  sh:node <https://linked.cm/shape/peace-game/Meeting> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/Meeting> .
+
+<https://linked.cm/shape/peace-game/Team/name>
+  a sh:PropertyShape ;
+  rdfs:label "name" ;
+  sh:datatype xsd:string ;
+  sh:description "The name of this team. OPTIONAL. All teams have identifiers, only event teams have names." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/name> .
+
+<https://linked.cm/shape/peace-game/Team/nextMeetingDate>
+  a sh:PropertyShape ;
+  rdfs:label "nextMeetingDate" ;
+  sh:description "Date of the next scheduled team meeting." ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/nextMeetingDate> .
+
+<https://linked.cm/shape/peace-game/Team/teamLeader>
+  a sh:PropertyShape ;
+  rdfs:label "teamLeader" ;
+  sh:description "Leader of the team, responsible for team management and coordination." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/schema/Person> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/teamLeader> .
+
+<https://linked.cm/shape/peace-game/Team/teamLeaderMessage>
+  a sh:PropertyShape ;
+  rdfs:label "teamLeaderMessage" ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/teamLeaderMessage> .
+
+<https://linked.cm/shape/peace-game/Team/telephone>
+  a sh:PropertyShape ;
+  rdfs:label "telephone" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/telephone> .
+
+<https://linked.cm/shape/peace-game/ThirdLevelAdministrativeArea>
+  a sh:NodeShape ;
+  rdfs:comment "A third-level administrative division like a municipality or city. Represents local administrative areas with administrative area properties and governance relationships. (municipality, city, township)" ;
+  sh:targetClass <https://linked.cm/ont/irlcg/ThirdLevelAdministrativeArea> ;
+  core:isExtending <https://linked.cm/shape/schema/AdministrativeArea> .
+
+<https://linked.cm/shape/peace-game/ThresholdScoreAlgorithm>
+  a sh:NodeShape ;
+  rdfs:comment "A scoring algorithm that awards medals based on point thresholds. Represents threshold-based scoring with bronze, silver, and gold minimum score requirements. (threshold scoring, point-based, level)" ;
+  sh:property <https://linked.cm/shape/peace-game/ThresholdScoreAlgorithm/bronzeMinScore> ;
+  sh:property <https://linked.cm/shape/peace-game/ThresholdScoreAlgorithm/goldMinScore> ;
+  sh:property <https://linked.cm/shape/peace-game/ThresholdScoreAlgorithm/silverMinScore> ;
+  sh:targetClass <https://linked.cm/ont/irlcg/ThresholdScoreAlgorithm> ;
+  core:isExtending <https://linked.cm/shape/peace-game/ScoreConfiguration> .
+
+<https://linked.cm/shape/peace-game/ThresholdScoreAlgorithm/bronzeMinScore>
+  a sh:PropertyShape ;
+  rdfs:label "bronzeMinScore" ;
+  sh:datatype xsd:integer ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/bronzeMinScore> .
+
+<https://linked.cm/shape/peace-game/ThresholdScoreAlgorithm/goldMinScore>
+  a sh:PropertyShape ;
+  rdfs:label "goldMinScore" ;
+  sh:datatype xsd:integer ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/goldMinScore> .
+
+<https://linked.cm/shape/peace-game/ThresholdScoreAlgorithm/silverMinScore>
+  a sh:PropertyShape ;
+  rdfs:label "silverMinScore" ;
+  sh:datatype xsd:integer ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/silverMinScore> .
+
+<https://linked.cm/shape/peace-game/Topic>
+  a sh:NodeShape ;
+  rdfs:comment "A game topic representing a theme or category for actions. Also called \"Action\". Represents topics with score configurations, categories, and action template relationships. (action, step, task)" ;
+  sh:property <https://linked.cm/shape/peace-game/Topic/actionTemplates> ;
+  sh:property <https://linked.cm/shape/peace-game/Topic/additionalType> ;
+  sh:property <https://linked.cm/shape/peace-game/Topic/alternateName> ;
+  sh:property <https://linked.cm/shape/peace-game/Topic/category> ;
+  sh:property <https://linked.cm/shape/peace-game/Topic/disambiguatingDescription> ;
+  sh:property <https://linked.cm/shape/peace-game/Topic/scoreConfiguration> ;
+  sh:property <https://linked.cm/shape/peace-game/Topic/topicInstances> ;
+  sh:property <https://linked.cm/shape/peace-game/Topic/url> ;
+  sh:targetClass <https://linked.cm/ont/irlcg/Topic> ;
+  core:isExtending <https://linked.cm/shape/schema/Thing> .
+
+<https://linked.cm/shape/peace-game/Topic/actionTemplates>
+  a sh:PropertyShape ;
+  rdfs:label "actionTemplates" ;
+  sh:description "Action templates associated with this topic." ;
+  sh:node <https://linked.cm/shape/peace-game/ActionTemplate> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/actionTemplate> .
+
+<https://linked.cm/shape/peace-game/Topic/additionalType>
+  a sh:PropertyShape ;
+  rdfs:label "additionalType" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/additionalType> .
+
+<https://linked.cm/shape/peace-game/Topic/alternateName>
+  a sh:PropertyShape ;
+  rdfs:label "alternateName" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/alternateName> .
+
+<https://linked.cm/shape/peace-game/Topic/category>
+  a sh:PropertyShape ;
+  rdfs:label "category" ;
+  sh:description "A collection of related topics forming a broader theme." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/category> .
+
+<https://linked.cm/shape/peace-game/Topic/disambiguatingDescription>
+  a sh:PropertyShape ;
+  rdfs:label "disambiguatingDescription" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/disambiguatingDescription> .
+
+<https://linked.cm/shape/peace-game/Topic/scoreConfiguration>
+  a sh:PropertyShape ;
+  rdfs:label "scoreConfiguration" ;
+  sh:description "How actions are counted for this topic." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/peace-game/ScoreConfiguration> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/scoreConfiguration> .
+
+<https://linked.cm/shape/peace-game/Topic/topicInstances>
+  a sh:PropertyShape ;
+  rdfs:label "topicInstances" ;
+  sh:node <https://linked.cm/shape/peace-game/Topic> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/hasInstance> .
+
+<https://linked.cm/shape/peace-game/Topic/url>
+  a sh:PropertyShape ;
+  rdfs:label "url" ;
+  sh:maxCount "0"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <http://schema.org/url> .
+
+<https://linked.cm/shape/peace-game/TopicScore>
+  a sh:NodeShape ;
+  rdfs:comment "A player's total count of actions for a topic & team. Links to UserAccount, not the Player itself. Has team relationships, medal achievements and optional uploaded images for this topic. (score, points, achievement)" ;
+  sh:property <https://linked.cm/shape/peace-game/TopicScore/creator> ;
+  sh:property <https://linked.cm/shape/peace-game/TopicScore/images> ;
+  sh:property <https://linked.cm/shape/peace-game/TopicScore/medal> ;
+  sh:property <https://linked.cm/shape/peace-game/TopicScore/score> ;
+  sh:property <https://linked.cm/shape/peace-game/TopicScore/team> ;
+  sh:property <https://linked.cm/shape/peace-game/TopicScore/topic> ;
+  sh:targetClass <https://linked.cm/ont/irlcg/TopicScore> .
+
+<https://linked.cm/shape/peace-game/TopicScore/creator>
+  a sh:PropertyShape ;
+  rdfs:label "creator" ;
+  sh:description "Player who this action count belongs to." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/sioc/UserAccount> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <http://rdfs.org/sioc/ns#has_creator> .
+
+<https://linked.cm/shape/peace-game/TopicScore/images>
+  a sh:PropertyShape ;
+  rdfs:label "images" ;
+  sh:node <https://linked.cm/shape/schema/ImageObject> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/hasImage> .
+
+<https://linked.cm/shape/peace-game/TopicScore/medal>
+  a sh:PropertyShape ;
+  rdfs:label "medal" ;
+  sh:datatype xsd:integer ;
+  sh:description "The type of medal (1= Bronze, 2= Silver, 3= Gold)." ;
+  sh:in <https://linked.cm/shape/peace-game/TopicScore/medal/in/0> ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:maxExclusive "3"^^xsd:integer ;
+  sh:minInclusive "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/medal> .
+
+<https://linked.cm/shape/peace-game/TopicScore/medal/in/0>
+  a rdf:List ;
+  rdf:first "1"^^xsd:integer ;
+  rdf:rest <https://linked.cm/shape/peace-game/TopicScore/medal/in/1> .
+
+<https://linked.cm/shape/peace-game/TopicScore/medal/in/1>
+  a rdf:List ;
+  rdf:first "2"^^xsd:integer ;
+  rdf:rest <https://linked.cm/shape/peace-game/TopicScore/medal/in/2> .
+
+<https://linked.cm/shape/peace-game/TopicScore/medal/in/2>
+  a rdf:List ;
+  rdf:first "3"^^xsd:integer ;
+  rdf:rest rdf:nil .
+
+<https://linked.cm/shape/peace-game/TopicScore/score>
+  a sh:PropertyShape ;
+  rdfs:label "score" ;
+  sh:datatype xsd:integer ;
+  sh:description "The total action count for the topic. Can be recalculated by looking at all the individual GameActions of the user for this topic" ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:nodeKind sh:Literal ;
+  sh:path <https://linked.cm/ont/irlcg/score> .
+
+<https://linked.cm/shape/peace-game/TopicScore/team>
+  a sh:PropertyShape ;
+  rdfs:label "team" ;
+  sh:description "Team context for this topic score." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/peace-game/Team> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/team> .
+
+<https://linked.cm/shape/peace-game/TopicScore/topic>
+  a sh:PropertyShape ;
+  rdfs:label "topic" ;
+  sh:description "Topic this score is associated with." ;
+  sh:maxCount "1"^^xsd:integer ;
+  sh:minCount "1"^^xsd:integer ;
+  sh:node <https://linked.cm/shape/peace-game/Topic> ;
+  sh:nodeKind sh:IRI ;
+  sh:path <https://linked.cm/ont/irlcg/topic> .

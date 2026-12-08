@@ -1,0 +1,1 @@
+{"version":3,"file":"irlcg.register.js","sourceRoot":"","sources":["../../../src/ontologies/irlcg.register.ts"],"names":[],"mappings":"AAAA,wDAAwD;AACxD;;;;;;;;GAQG;AACH,OAAO,KAAK,KAAK,MAAM,YAAY,CAAC;AACpC,OAAO,EAAC,SAAS,EAAE,QAAQ,EAAE,EAAE,EAAC,MAAM,iBAAiB,CAAC;AACxD,OAAO,EAAC,cAAc,EAAC,MAAM,eAAe,CAAC;AAE7C,cAAc,CAAC,KAAK,EAAE,EAAE,EAAE,OAAO,EAAE,QAAQ,EAAE,SAAS,CAAC,CAAC"}
