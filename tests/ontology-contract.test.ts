@@ -6,6 +6,7 @@ import * as irlcg from '../src/ontologies/irlcg';
 import { ns } from '../src/ontologies/irlcg.data';
 import { portableClasses } from '../src/shapes/irlcgShapes';
 import { irlcgPackageBaseUri, peaceGamePackageName } from '../src/package';
+import packageJson from '../package.json';
 import '../src/shapes/index';
 
 const RDF_TYPE = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type';
@@ -37,10 +38,16 @@ const exportedTerms = Object.values(irlcg).filter(
 
 describe('@linked.cm/peace-game ontology contract', () => {
   it('pins package and ontology identity', () => {
+    expect(packageJson.linked.kind).toBe('assets');
+    expect(packageJson.linkedOntologies).toEqual({
+      irlcg: { namespace: ontologyBaseUri },
+    });
     expect(peaceGamePackageName).toBe('@linked.cm/peace-game');
     expect(irlcgPackageBaseUri).toBe('https://linked.cm/');
     expect(ns('Team').id).toBe('https://linked.cm/ont/irlcg/Team');
     expect(irlcg.Team.id).toBe('https://linked.cm/ont/irlcg/Team');
+    expect(irlcg.ActionPlan.id).toBe('https://linked.cm/ont/irlcg/ActionPlan');
+    expect(irlcg.scheduledTime1.id).toBe('https://linked.cm/ont/irlcg/scheduledTime1');
   });
 
   it('declares nothing on the retired namespace', () => {

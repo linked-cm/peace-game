@@ -5,7 +5,7 @@
   "license": "MIT",
   "type": "module",
   "linked": {
-    "kind": "library"
+    "kind": "assets"
   },
   "linkedOntologies": {
     "irlcg": {

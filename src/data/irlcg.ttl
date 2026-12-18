@@ -3,11 +3,14 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
 
 irlcg:
     a owl:Ontology ;
     dcterms:title "irlcg"@en ;
-    dcterms:description "Participation shapes, scores, medals, meetings, and screens for this app."@en .
+    dcterms:description "Participation shapes, scores, medals, meetings, and screens for this app."@en ;
+    vann:preferredNamespacePrefix "irlcg" ;
+    vann:preferredNamespaceUri "https://linked.cm/ont/irlcg/" .
 
 # Classes: every class a shape targets (and the exported classes no shape uses yet), with
 # rdfs:subClassOf = the class of the shape it extends.
