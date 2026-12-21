@@ -1,6 +1,6 @@
 ---
 summary: Promote the tested hybrid asset-and-ontology package structure to the real Peace Game package without carrying disposable-repository edits or changing public IRIs.
-status: Implementation
+status: Review
 ---
 
 # Make Peace Game a hybrid asset and ontology package
