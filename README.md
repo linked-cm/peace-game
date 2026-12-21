@@ -13,12 +13,12 @@ base shapes (`Mission`, `Opportunity`, `RSVP`, `CheckIn`, `CheckOut`,
   descriptions.
 - **Accessor modules** are generated from it by `linked generate-ontology`
   (`package.json` `"linkedOntologies"`): `src/ontologies/irlcg.ts`
-  (`@linked.cm/peace-game/ontologies/irlcg`, one named export per term),
-  `irlcg.data.ts` (`ns`, `loadData`) and `irlcg.register.ts`. Do not edit them:
+  (`@linked.cm/peace-game/ontologies/irlcg`, one named export per term) and
+  `src/ontologies/index.ts`, which registers the ontology. Do not edit them:
   add a term to the Turtle and run the command; `linked build` fails on a stale
   module and checks the shapes against the data. Code references terms through
   the namespace import, never as hard-coded IRIs.
-- **Shapes** are `https://linked.cm/shape/irlcg/{ClassName}`.
+- **Shapes** are `https://linked.cm/shape/peace-game/{ClassName}`.
   `@linked.cm/peace-game/shapes/index` registers them all.
 
 ```ts

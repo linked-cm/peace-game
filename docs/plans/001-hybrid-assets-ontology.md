@@ -59,16 +59,15 @@ not hand-edited. The tested host generation writes:
 
 The source package and its generator must agree on this layout. A clean install currently declares
 `@_linked/core ^2.47.0` and `@_linked/cli ^1.61.0`, while the tested generated layout uses the
-`registerOntologies` API of core 5 / CLI 2. The current host CLI was measured against this branch:
+`registerOntologies` API of core 3 / CLI 2. The current host CLI was measured against this branch:
 it refuses the old modules as stale and requires `linked generate-ontology`. Core 2 does not export
 `registerOntologies`, so keeping the old dependency generation cannot produce a reproducible
 editable package.
 
-This PR therefore aligns only the generation boundary required by the change: `@_linked/core` to
-the current 5.x generation and `@_linked/cli` to the current 2.x generation, then regenerates with
-the package's own installed CLI. Other framework dependency upgrades are not added unless the
-clean install or package build proves one is required. Existing provider/typecheck cleanup remains
-outside this package-identity change.
+This PR therefore aligns the published core 3 generation as one peer-compatible set: core 3,
+CLI 2, React 3, primitives 2, schema 2, auth 4, server-utils 2, SIOC 2, XSD 2 and profile 2.
+Upgrading only core and CLI leaves an invalid peer dependency tree. Existing provider/typecheck
+cleanup remains outside this package-identity change.
 
 ## Production changes versus validation artifacts
 
@@ -173,20 +172,19 @@ rather than silently widening the migration.
 
 ## Implementation progress
 
-### Phase 1 — Blocked at dependency resolution
+### Phase 1 — Resumed; registry approval pending
 
 The first clean `npm install` after selecting core 5 / CLI 2 stopped with `ERESOLVE`: the direct
 `@_linked/react@2.1.0` peer requires core `^2.46.0`. Registry inspection then showed that CLI 2
 belongs to the published core 3 generation, whose matching packages are react 3, primitives 2,
 schema 2, auth 4, server-utils 2 and the related ontology packages. The direct
-`@linked.cm/profile@1.0.0` dependency still declares the old core 2/react 2/schema 1 generation;
-no newer profile release is available.
+`@linked.cm/profile@1.0.0` dependency still declares the old core 2/react 2/schema 1 generation.
 
-The attempted manifest ranges were restored and no lockfile was changed. `--force` and
-`--legacy-peer-deps` are rejected: they would install incompatible framework copies and make shape
-identity unreliable. Implementation is paused before Phase 1 completion. The next decision is
-external to this package: wait for a profile release on the current framework generation, or
-explicitly authorize a coordinated profile/framework migration as separate work.
+`--force` and `--legacy-peer-deps` remain rejected: they would install incompatible framework
+copies and make shape identity unreliable. Profile 2.0.0 has since been built and staged by its
+release workflow, but npm reports only 1.0.0 until the staged release is approved. The manifest is
+now aligned to the peer-compatible generation; lockfile completion and final verification wait for
+that registry approval while source-only phases continue.
 
 ### Dependency graph
 
@@ -375,4 +373,25 @@ wiring.
 
 **Commit boundary:** integration adjustments, changeset and plan status update. No PR is opened or
 pushed until review/wrap-up is explicitly requested.
+
+## Verification progress
+
+The profile 2.0.0 release is built but remains staged in npm, so final lockfile generation and a
+registry-only clean install are pending its approval. For interim verification, profile `main` at
+version 2.0.0 was cloned, built and packed into a temporary tarball. It was installed with
+`--no-save --package-lock=false`; no temporary path or tarball reference is recorded by the
+package.
+
+- `npx linked generate-ontology`: 152 terms; a second run reported every module current and made
+  no diff.
+- Focused ontology and shape-query contracts: 8/8 passed.
+- `npx linked build`: passed; the existing missing-dependency warnings for `n3` and `sharp`
+  remain.
+- `npm test`: 90/91 passed. The sole failure remains the independently measured
+  `planeAccess.test.ts` “admits a plain read of names” baseline.
+- `git diff --check`: passed.
+
+The source and behavior are therefore testable while publication is pending. Completion still
+requires replacing the temporary install with a registry install, committing the resulting
+lockfile, and rerunning the focused gate.
 

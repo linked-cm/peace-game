@@ -3,7 +3,6 @@ import { Parser, type Quad } from 'n3';
 import { describe, expect, it } from 'vitest';
 import { getAllNodeShapes, getSuperShapes, getTargetClassId } from '@_linked/core/utils/ShapeClass';
 import * as irlcg from '../src/ontologies/irlcg';
-import { ns } from '../src/ontologies/irlcg.data';
 import { portableClasses } from '../src/shapes/irlcgShapes';
 import { irlcgPackageBaseUri, peaceGamePackageName } from '../src/package';
 import packageJson from '../package.json';
@@ -44,7 +43,6 @@ describe('@linked.cm/peace-game ontology contract', () => {
     });
     expect(peaceGamePackageName).toBe('@linked.cm/peace-game');
     expect(irlcgPackageBaseUri).toBe('https://linked.cm/');
-    expect(ns('Team').id).toBe('https://linked.cm/ont/irlcg/Team');
     expect(irlcg.Team.id).toBe('https://linked.cm/ont/irlcg/Team');
     expect(irlcg.ActionPlan.id).toBe('https://linked.cm/ont/irlcg/ActionPlan');
     expect(irlcg.scheduledTime1.id).toBe('https://linked.cm/ont/irlcg/scheduledTime1');
@@ -72,7 +70,7 @@ describe('@linked.cm/peace-game ontology contract', () => {
   it('states the subclass of each shape class as the class of the shape it extends', () => {
     let checked = 0;
     for (const [id, shape] of getAllNodeShapes()) {
-      if (!id.startsWith(`${irlcgPackageBaseUri}shape/irlcg/`)) continue;
+      if (!id.startsWith(`${irlcgPackageBaseUri}shape/peace-game/`)) continue;
       const targetClass = getTargetClassId(shape);
       if (!targetClass?.startsWith(ontologyBaseUri)) continue;
       const parent = getSuperShapes(shape)[0];
