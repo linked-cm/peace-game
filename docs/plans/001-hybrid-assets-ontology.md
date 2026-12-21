@@ -1,6 +1,6 @@
 ---
 summary: Promote the tested hybrid asset-and-ontology package structure to the real Peace Game package without carrying disposable-repository edits or changing public IRIs.
-status: Tasks
+status: Implementation
 ---
 
 # Make Peace Game a hybrid asset and ontology package
@@ -170,6 +170,23 @@ API. If their clean installation forces additional framework upgrades, stop and 
 rather than silently widening the migration.
 
 ## Implementation tasks
+
+## Implementation progress
+
+### Phase 1 — Blocked at dependency resolution
+
+The first clean `npm install` after selecting core 5 / CLI 2 stopped with `ERESOLVE`: the direct
+`@_linked/react@2.1.0` peer requires core `^2.46.0`. Registry inspection then showed that CLI 2
+belongs to the published core 3 generation, whose matching packages are react 3, primitives 2,
+schema 2, auth 4, server-utils 2 and the related ontology packages. The direct
+`@linked.cm/profile@1.0.0` dependency still declares the old core 2/react 2/schema 1 generation;
+no newer profile release is available.
+
+The attempted manifest ranges were restored and no lockfile was changed. `--force` and
+`--legacy-peer-deps` are rejected: they would install incompatible framework copies and make shape
+identity unreliable. Implementation is paused before Phase 1 completion. The next decision is
+external to this package: wait for a profile release on the current framework generation, or
+explicitly authorize a coordinated profile/framework migration as separate work.
 
 ### Dependency graph
 
