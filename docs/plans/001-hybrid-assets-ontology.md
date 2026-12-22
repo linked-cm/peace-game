@@ -172,7 +172,7 @@ rather than silently widening the migration.
 
 ## Implementation progress
 
-### Phase 1 — Resumed; registry approval pending
+### Phase 1 — Complete
 
 The first clean `npm install` after selecting core 5 / CLI 2 stopped with `ERESOLVE`: the direct
 `@_linked/react@2.1.0` peer requires core `^2.46.0`. Registry inspection then showed that CLI 2
@@ -181,10 +181,8 @@ schema 2, auth 4, server-utils 2 and the related ontology packages. The direct
 `@linked.cm/profile@1.0.0` dependency still declares the old core 2/react 2/schema 1 generation.
 
 `--force` and `--legacy-peer-deps` remain rejected: they would install incompatible framework
-copies and make shape identity unreliable. Profile 2.0.0 has since been built and staged by its
-release workflow, but npm reports only 1.0.0 until the staged release is approved. The manifest is
-now aligned to the peer-compatible generation; lockfile completion and final verification wait for
-that registry approval while source-only phases continue.
+copies and make shape identity unreliable. Profile 2.0.0 is now published. A registry install
+resolves the manifest and lockfile to the peer-compatible generation without temporary paths.
 
 ### Dependency graph
 
@@ -376,22 +374,19 @@ pushed until review/wrap-up is explicitly requested.
 
 ## Verification progress
 
-The profile 2.0.0 release is built but remains staged in npm, so final lockfile generation and a
-registry-only clean install are pending its approval. For interim verification, profile `main` at
-version 2.0.0 was cloned, built and packed into a temporary tarball. It was installed with
-`--no-save --package-lock=false`; no temporary path or tarball reference is recorded by the
-package.
+Profile 2.0.0 is published and the package has been installed from the npm registry. The final
+lockfile contains no temporary path or tarball reference.
 
 - `npx linked generate-ontology`: 152 terms; a second run reported every module current and made
   no diff.
-- Focused ontology and shape-query contracts: 8/8 passed.
+- Registry dependency tree: core 3.0.0, CLI 2.0.1, React 3.0.0 and profile 2.0.0 at the root.
+- Focused ontology and shape-query contracts: 8/8 passed after the registry install.
 - `npx linked build`: passed; the existing missing-dependency warnings for `n3` and `sharp`
   remain.
 - `npm test`: 90/91 passed. The sole failure remains the independently measured
   `planeAccess.test.ts` “admits a plain read of names” baseline.
 - `git diff --check`: passed.
 
-The source and behavior are therefore testable while publication is pending. Completion still
-requires replacing the temporary install with a registry install, committing the resulting
-lockfile, and rerunning the focused gate.
+The dependency and generated-source gates are complete. Review findings outside this registry
+blocker remain subject to review triage.
 
