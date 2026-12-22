@@ -2,7 +2,7 @@
  * The read and write rules of the game's store on the generic query plane (the queries a client
  * builds and sends to `/call/@_linked/server/*Query` and `/api/{select,create,update,delete}`).
  * Queries providers run themselves never reach them. Raw SPARQL is off for the app
- * (`linked.config.js`, `server.rawQueries`).
+ * (`linked.app.json`, `server.rawQueries`).
  *
  * Reads (`planeReadRule`): refused when they touch an auth secret (credentials, passwords,
  * refresh and identity tokens, OAuth nonces, authentications) by shape or by property path, or

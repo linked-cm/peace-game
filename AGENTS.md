@@ -6,7 +6,7 @@ Extracted from `serve-earth/serve-community` `packages/irlcg` with its history (
 
 ## Do not change without a migration
 
-- The ontology namespace `https://linked.cm/ont/irlcg/` and `linkedPackage('@linked.cm/peace-game', { baseUri: 'https://linked.cm/' })` in `src/package.ts`. The package name and the registration name are the same. Shape IRIs use the `peace-game` slug.
+- The ontology namespace `https://linked.cm/ont/irlcg/` and `linkedPackage('@linked.cm/peace-game', { baseUri: 'https://linked.cm/' })` in `src/package.ts`. The package name and the registration name are the same. Shape IRIs use the `peace-game` slug, which comes from that name. The embedded `@linked.cm/irlcg` package this one replaces used `/shape/irlcg/`; an app moving from it needs a migration.
 
 ## Rules
 

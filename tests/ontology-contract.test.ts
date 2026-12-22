@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { Parser, type Quad } from 'n3';
 import { describe, expect, it } from 'vitest';
 import { getAllNodeShapes, getSuperShapes, getTargetClassId } from '@_linked/core/utils/ShapeClass';
+import { getRegisteredOntologies } from '@_linked/core/utils/Package';
 import * as irlcg from '../src/ontologies/irlcg';
 import { portableClasses } from '../src/shapes/irlcgShapes';
 import { irlcgPackageBaseUri, peaceGamePackageName } from '../src/package';
@@ -46,6 +47,17 @@ describe('@linked.cm/peace-game ontology contract', () => {
     expect(irlcg.Team.id).toBe('https://linked.cm/ont/irlcg/Team');
     expect(irlcg.ActionPlan.id).toBe('https://linked.cm/ont/irlcg/ActionPlan');
     expect(irlcg.scheduledTime1.id).toBe('https://linked.cm/ont/irlcg/scheduledTime1');
+  });
+
+  it('registers the ontology with its data when the shapes are imported', () => {
+    const registered = getRegisteredOntologies().filter((o) => o.packageName === peaceGamePackageName);
+    expect(registered).toHaveLength(1);
+    expect(registered[0]).toMatchObject({
+      name: 'irlcg',
+      namespace: ontologyBaseUri,
+      suggestedPrefix: 'irlcg',
+      files: ['../data/irlcg.ttl'],
+    });
   });
 
   it('declares nothing on the retired namespace', () => {

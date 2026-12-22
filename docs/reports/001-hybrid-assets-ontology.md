@@ -1,5 +1,5 @@
 ---
-summary: Peace Game is now an assets package that owns its editable IRLCG ontology, on the core 3 framework generation, with every public IRI unchanged.
+summary: Peace Game is now an assets package that owns its editable IRLCG ontology, on the core 3 framework generation. Ontology IRIs are unchanged; shape IRIs differ from the embedded package it replaces.
 ---
 
 # 001 — Hybrid asset and ontology package
@@ -10,7 +10,7 @@ summary: Peace Game is now an assets package that owns its editable IRLCG ontolo
 
 Makes `@linked.cm/peace-game` an `assets` package that owns its IRLCG ontology, so a host app can
 edit the shapes and the ontology together and release them as one package. The npm name, the
-ontology namespace, every term IRI and every shape IRI stay the same.
+ontology namespace and every term IRI stay the same.
 
 ### Changes
 
@@ -19,17 +19,24 @@ ontology namespace, every term IRI and every shape IRI stay the same.
 - **Ontology data:** `src/data/irlcg.ttl` gains its preferred prefix and namespace. No term changes.
 - **Generated modules:** `src/ontologies/index.ts` registers the ontology and replaces
   `irlcg.data.ts` and `irlcg.register.ts`.
-- **Tests and docs:** they said shape IRIs were `/shape/irlcg/…`; the build has always emitted
-  `/shape/peace-game/…`. The expectations and guidance now match the build.
+- **Tests and docs:** they still expected `/shape/irlcg/…`. The build has emitted
+  `/shape/peace-game/…` since 0.4.0, and they now match it. A new test checks that the ontology
+  is registered.
 
 **Breaking for importers:** `ontologies/irlcg.data` and `ontologies/irlcg.register` are gone,
-`package` exports `registerOntologies` instead of `linkedOntology`, and core 3 is required. The
+`package` exports `registerOntologies` instead of `linkedOntology`, the `irlcg` prefix is no longer
+registered (add it to `prefixes` in the app's `linked.app.json`), and core 3 is required. The
 changeset is therefore a minor bump (the package is on 0.x).
+
+**Moving from the embedded `@linked.cm/irlcg` package needs a migration.** That package emits
+`/shape/irlcg/…`. The rename to `@linked.cm/peace-game` in 0.4.0 changed the shape IRIs and the
+backend call paths. This PR does not cause that change, and does not solve it: stored references
+and older clients still use the old values.
 
 ### Verification
 
-- `npm test`: `Tests  91 passed (91)`. `main` gives `Tests  5 failed | 86 passed (91)`; all five
-  failures came from the old shape IRI in the tests.
+- `npm test`: `Tests  92 passed (92)`. `main` gives `Tests  5 failed | 86 passed (91)`; all five
+  failures came from the shape IRI change in 0.4.0.
 - `npx linked build`: `Build successful with warnings`. The warning is that `n3` and `sharp` are
   not declared as dependencies.
 - `npx linked generate-ontology`: `Every ontology module is current.`
@@ -48,6 +55,8 @@ changeset is therefore a minor bump (the package is on 0.x).
 
 Recorded only here:
 
+- Plan the shape IRI and call path migration before an app replaces `@linked.cm/irlcg` with this
+  package.
 - Clear the 72 existing type errors.
 - Declare `n3` and `sharp`, or remove their use.
 
@@ -66,20 +75,6 @@ Recorded only here:
 owning an ontology. The registration name stays `@linked.cm/peace-game` and its base
 `https://linked.cm/`.
 
-### Source and generated files
-
-- `src/data/irlcg.ttl` is the canonical source. Its `owl:Ontology` node gained only
-  `vann:preferredNamespacePrefix` and `vann:preferredNamespaceUri`.
-- `src/ontologies/irlcg.ts` holds the 152 generated term references.
-- `src/ontologies/index.ts` makes one `registerOntologies` call: name, namespace, terms, data file
-  and suggested prefix.
-- `src/package.ts` exports the package-bound `registerOntologies`.
-- `src/index.ts` and `src/shapes/index.ts` import `ontologies/index.js`, so loading either one
-  registers the ontology.
-
-To change a term, edit the Turtle and run `npx linked generate-ontology`. `linked build` fails when
-a generated module is stale.
-
 ### Why the framework generation moved
 
 CLI 2 rejects the old generated modules, and their replacement needs `registerOntologies`, which
@@ -89,10 +84,13 @@ can install two copies of the framework, which makes shape identity unreliable.
 
 ### Shape IRIs
 
-Shape IRIs are `https://linked.cm/shape/peace-game/{ClassName}`. `lib/esm/data/shapes.ttl`, tracked
-at commit `d8d9969`, already used that slug, so no data migration is needed. Only tests and docs
-used `/shape/irlcg/`. In `planeAccess.test.ts` that named an unregistered shape, so the read rule
-correctly refused it and the test failed.
+Shape IRIs are `https://linked.cm/shape/peace-game/{ClassName}`. Core derives the slug from the
+registration name, so extracting `@linked.cm/irlcg` as `@linked.cm/peace-game` moved every shape
+from `/shape/irlcg/`. The 0.4.0 changelog and `AGENTS.md` said the old slug was kept; both are
+corrected. The `peace-game` slug stays because it matches the package name.
+
+In `planeAccess.test.ts` the old IRI named an unregistered shape, so the read rule correctly refused
+it and the test failed.
 
 ### Left out on purpose
 
@@ -102,12 +100,3 @@ The structure was first tried in a separate test copy. These parts of it were no
 - author, creator and maintainer links to local test identities;
 - its version numbers and release commits;
 - the display order it gave the `ActionPlan` properties, which was not a reviewed product change.
-
-### Test coverage
-
-- `tests/ontology-contract.test.ts`: package kind, ontology declaration, term IRIs, retired
-  namespace, declared terms, and class hierarchy against shape inheritance. The hierarchy check
-  selects shapes by the `/shape/peace-game/` slug.
-- `tests/shape-query-contract.test.ts`: shape IRIs in serialized queries, and `Team` registration
-  through the package root.
-- `src/utils/planeAccess.test.ts`: read and write rules against registered shape IRIs.
