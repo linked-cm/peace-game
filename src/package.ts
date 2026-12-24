@@ -12,7 +12,7 @@ const registration = linkedPackage(peaceGamePackageName, {
 
 export const {
   getPackageShape,
-  linkedOntology,
+  registerOntologies,
   linkedShape,
   linkedUtil,
   packageExports,

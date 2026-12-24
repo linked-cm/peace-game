@@ -2,10 +2,11 @@ import { readFileSync } from 'node:fs';
 import { Parser, type Quad } from 'n3';
 import { describe, expect, it } from 'vitest';
 import { getAllNodeShapes, getSuperShapes, getTargetClassId } from '@_linked/core/utils/ShapeClass';
+import { getRegisteredOntologies } from '@_linked/core/utils/Package';
 import * as irlcg from '../src/ontologies/irlcg';
-import { ns } from '../src/ontologies/irlcg.data';
 import { portableClasses } from '../src/shapes/irlcgShapes';
 import { irlcgPackageBaseUri, peaceGamePackageName } from '../src/package';
+import packageJson from '../package.json';
 import '../src/shapes/index';
 
 const RDF_TYPE = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type';
@@ -37,10 +38,26 @@ const exportedTerms = Object.values(irlcg).filter(
 
 describe('@linked.cm/peace-game ontology contract', () => {
   it('pins package and ontology identity', () => {
+    expect(packageJson.linked.kind).toBe('assets');
+    expect(packageJson.linkedOntologies).toEqual({
+      irlcg: { namespace: ontologyBaseUri },
+    });
     expect(peaceGamePackageName).toBe('@linked.cm/peace-game');
     expect(irlcgPackageBaseUri).toBe('https://linked.cm/');
-    expect(ns('Team').id).toBe('https://linked.cm/ont/irlcg/Team');
     expect(irlcg.Team.id).toBe('https://linked.cm/ont/irlcg/Team');
+    expect(irlcg.ActionPlan.id).toBe('https://linked.cm/ont/irlcg/ActionPlan');
+    expect(irlcg.scheduledTime1.id).toBe('https://linked.cm/ont/irlcg/scheduledTime1');
+  });
+
+  it('registers the ontology with its data when the shapes are imported', () => {
+    const registered = getRegisteredOntologies().filter((o) => o.packageName === peaceGamePackageName);
+    expect(registered).toHaveLength(1);
+    expect(registered[0]).toMatchObject({
+      name: 'irlcg',
+      namespace: ontologyBaseUri,
+      suggestedPrefix: 'irlcg',
+      files: ['../data/irlcg.ttl'],
+    });
   });
 
   it('declares nothing on the retired namespace', () => {
@@ -65,7 +82,7 @@ describe('@linked.cm/peace-game ontology contract', () => {
   it('states the subclass of each shape class as the class of the shape it extends', () => {
     let checked = 0;
     for (const [id, shape] of getAllNodeShapes()) {
-      if (!id.startsWith(`${irlcgPackageBaseUri}shape/irlcg/`)) continue;
+      if (!id.startsWith(`${irlcgPackageBaseUri}shape/peace-game/`)) continue;
       const targetClass = getTargetClassId(shape);
       if (!targetClass?.startsWith(ontologyBaseUri)) continue;
       const parent = getSuperShapes(shape)[0];

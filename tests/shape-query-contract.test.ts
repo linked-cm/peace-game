@@ -16,7 +16,7 @@ describe('IRLCG relationship query contract', () => {
     ]);
 
     expect(query.toJSON()).toMatchObject({
-      shape: 'https://linked.cm/shape/irlcg/Player',
+      shape: 'https://linked.cm/shape/peace-game/Player',
       fields: [
         {
           currentTeam: [
@@ -35,7 +35,7 @@ describe('IRLCG relationship query contract', () => {
     ]);
 
     expect(query.toJSON()).toMatchObject({
-      shape: 'https://linked.cm/shape/irlcg/Event',
+      shape: 'https://linked.cm/shape/peace-game/Event',
       fields: [{ defaultTeam: ['identifier', 'name'] }],
     });
   });
@@ -44,7 +44,7 @@ describe('IRLCG relationship query contract', () => {
     await import('../src/backend.js');
     await import('../src/index.js');
 
-    const team = getShapeClass('https://linked.cm/shape/irlcg/Team');
+    const team = getShapeClass('https://linked.cm/shape/peace-game/Team');
     const propertyPaths = team?.shape.propertyShapes.map(
       (property) =>
         typeof property.path === 'string' ? property.path : property.path?.id

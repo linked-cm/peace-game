@@ -8,7 +8,7 @@
  * Keeping a single registered class for each shape makes package initialization independent
  * of ESM module evaluation order.
  */
-import '../ontologies/irlcg.register.js';
+import '../ontologies/index.js';
 import './irlcgShapes.js';
 import './ActionDebrief.js';
 import './AudioHistory.js';

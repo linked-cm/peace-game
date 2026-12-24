@@ -329,7 +329,7 @@ describe('planeReadRule: unknown properties and shapes fail closed', () => {
     );
   const base = (extra: any) => ({
     kind: 'select',
-    root: { kind: 'shape_scan', shape: 'https://linked.cm/shape/irlcg/Player', alias: 'a0' },
+    root: { kind: 'shape_scan', shape: 'https://linked.cm/shape/peace-game/Player', alias: 'a0' },
     patterns: [],
     projection: [
       {
@@ -397,7 +397,7 @@ describe('planeWriteRule: client ids and shapes on creates', () => {
     expect(await decide(ActionOption.create({ ...option, __id: OPTION } as any))).toBe(false);
     expect(await decide(PostalAddress.create({ postalCode: '1', __id: ME } as any))).toBe(false);
     const ir = lower(PostalAddress.create({ postalCode: '1' } as any)) as any;
-    ir.data.shape = 'https://linked.cm/shape/irlcg/Team';
+    ir.data.shape = 'https://linked.cm/shape/peace-game/Team';
     expect(
       await planeWriteRule(
         { ir, propertyShapes: collectQueryTargets(ir).propertyShapes, store: null, linkedAuth: SESSION },
