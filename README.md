@@ -26,6 +26,15 @@ import { Team, Action, Event } from '@linked.cm/peace-game';
 import * as irlcg from '@linked.cm/peace-game/ontologies/irlcg';
 ```
 
+The package is not on npm. Install it from a GitHub tag; npm builds `lib/` during the install:
+
+```json
+"@linked.cm/peace-game": "github:linked-cm/peace-game#v0.5.0"
+```
+
+npm 12 also needs `allow-git=all` in the app's `.npmrc`. It warns that this package's `prepare` script
+was blocked. That is expected: the build already ran before the package was copied into the app.
+
 App code imports the other modules by subpath, for example
 `@linked.cm/peace-game/shapes/ActionSubmission` and
 `@linked.cm/peace-game/components/molecules/ActionCard`.

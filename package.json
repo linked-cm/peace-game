@@ -1,6 +1,6 @@
 {
   "name": "@linked.cm/peace-game",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Peace Game participation shapes, scores, medals, meetings, and screens.",
   "license": "MIT",
   "type": "module",
@@ -59,7 +59,8 @@
   "scripts": {
     "build": "npm exec linked build",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run --config vitest.config.ts"
+    "test": "vitest run --config vitest.config.ts",
+    "prepare": "npm run build"
   },
   "dependencies": {
     "@_linked/auth": "^4.1.0",

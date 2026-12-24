@@ -12,4 +12,4 @@ Extracted from `serve-earth/serve-community` `packages/irlcg` with its history (
 
 - Ontology and portable base Shapes only — no app scoring, screens or providers (see README and `docs/ontology-precedent.md`).
 - `ontologies/irlcg.ts` contains generated term references; `ontologies/index.ts` registers it. `shapes/index.ts` holds only side-effect imports.
-- ESM-only; every export resolves to `lib/esm`. Releases go through changesets (`npx changeset`).
+- ESM-only; every export resolves to `lib/esm`. Releases go through changesets (`npx changeset`). The package is not published to npm: never run `changeset publish`. After the version PR merges, tag `v<version>` on `main`; apps install that tag from GitHub. Never move a tag.
