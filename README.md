@@ -1,7 +1,7 @@
 # `@linked.cm/peace-game`
 
-This package lives in the app repository. It registers the irlcg ontology and
-the participation shapes: teams, events, actions and their options,
+This package registers the irlcg ontology and the participation shapes:
+teams, events, actions and their options,
 submissions, scores and medals, meetings, debriefs, places, and the portable
 base shapes (`Mission`, `Opportunity`, `RSVP`, `CheckIn`, `CheckOut`,
 `Invite`, `Alliance`, `Mentorship`).
@@ -32,8 +32,9 @@ The package is not on npm. Install it from a GitHub tag; npm builds `lib/` durin
 "@linked.cm/peace-game": "github:linked-cm/peace-game#v0.5.0"
 ```
 
-npm 12 also needs `allow-git=all` in the app's `.npmrc`. It warns that this package's `prepare` script
-was blocked. That is expected: the build already ran before the package was copied into the app.
+npm 12 needs `allow-git=root` in the app's `.npmrc`. Its warning that `prepare` was blocked is
+harmless: the build has already run. Do not install with `ignore-scripts`; `lib/` would be missing.
+A checkout in an app's `packages-local/` is not built on install: `linked localize` builds it.
 
 App code imports the other modules by subpath, for example
 `@linked.cm/peace-game/shapes/ActionSubmission` and
@@ -43,8 +44,7 @@ The Peace Torch's `TorchLight` class and properties are irlcg terms; its shape
 is the app's `PeaceTorchLight` (`src/shapes/PeaceTorchLight.ts`).
 
 The bonus-action field needs `Combobox` from a primitives release newer
-than 1.6.0. Server providers in `src/backend.ts` are not a package export;
-adding that file to the build does not typecheck.
+than 1.6.0.
 
 Person, Organization, general Event semantics, provenance, and measurements
 continue to come from established standards.

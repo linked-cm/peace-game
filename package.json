@@ -57,10 +57,10 @@
     }
   },
   "scripts": {
-    "build": "npm exec linked build",
+    "build": "linked build",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run --config vitest.config.ts",
-    "prepare": "npm run build"
+    "prepare": "case \"$PWD\" in */packages-local/*) ;; *) npm run build ;; esac"
   },
   "dependencies": {
     "@_linked/auth": "^4.1.0",
