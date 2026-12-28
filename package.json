@@ -99,7 +99,7 @@
     "type": "git",
     "url": "git+https://github.com/linked-cm/peace-game.git"
   },
-  "packageManager": "npm@12.2.0",
+  "packageManager": "npm@12.2.3",
   "author": {
     "name": "Linked Community",
     "url": "https://linked.cm"
