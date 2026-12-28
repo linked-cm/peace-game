@@ -29,7 +29,7 @@ import * as irlcg from '@linked.cm/peace-game/ontologies/irlcg';
 The package is not on npm. Install it from a GitHub tag; npm builds `lib/` during the install:
 
 ```json
-"@linked.cm/peace-game": "github:linked-cm/peace-game#v0.5.0"
+"@linked.cm/peace-game": "github:linked-cm/peace-game#v0.5.1"
 ```
 
 npm 12 needs `allow-git=root` in the app's `.npmrc`. Its warning that `prepare` was blocked is

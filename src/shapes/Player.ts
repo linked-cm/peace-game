@@ -1,6 +1,6 @@
 import * as schema from '@_linked/schema/ontologies/schema';
 import { Server } from '@_linked/server-utils/utils/Server';
-import { Boolean } from '@_linked/xsd/shapes/Boolean';
+import * as xsd from '@_linked/xsd/ontologies/xsd';
 
 import {
   disallowProperty,
@@ -34,7 +34,7 @@ export class Player extends Person {
 
   @literalProperty({
     path: irlcg.withoutAuthentication,
-    datatype: Boolean.targetClass,
+    datatype: xsd.boolean,
     maxCount: 1,
     description: "Player's user account has not been authenticated yet.",
   })
@@ -53,7 +53,7 @@ export class Player extends Person {
    */
   @literalProperty({
     path: irlcg.hasTakenAction,
-    datatype: Boolean.targetClass,
+    datatype: xsd.boolean,
     maxCount: 1,
     description: 'True once the Player has made at least one ActionSubmission.',
   })

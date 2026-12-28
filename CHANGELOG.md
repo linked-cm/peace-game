@@ -1,5 +1,12 @@
 # @linked.cm/peace-game
 
+## 0.5.1
+
+### Patch Changes
+
+- Create Now can read `ActionOption`, `ActionTemplate`, `EventTeam` and `Player`: their yes/no properties name `xsd.boolean` instead of `Boolean.targetClass`, which is the same datatype.
+- `Action` and `Topic` name themselves in `actionInstances` and `topicInstances` by package and class name. Loading `src/shapes/Action.ts` through Vitest failed with "Cannot access '_Action' before initialization".
+
 ## 0.5.0
 
 ### Minor Changes

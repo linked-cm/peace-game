@@ -1,6 +1,5 @@
 import { Thing } from '@_linked/schema/shapes/Thing';
 import * as xsd from '@_linked/xsd/ontologies/xsd';
-import { Boolean } from '@_linked/xsd/shapes/Boolean';
 import { XSDDate } from '@_linked/xsd/shapes/XSDDate';
 import { ShapeSet } from '@_linked/core/collections/ShapeSet';
 
@@ -64,7 +63,7 @@ export class ActionOption extends Thing {
 
   @literalProperty({
     path: irlcg.priority,
-    datatype: Boolean.targetClass,
+    datatype: xsd.boolean,
     maxCount: 1,
     description: 'High priority action flag',
   })
@@ -156,7 +155,7 @@ export class ActionOption extends Thing {
 
   @literalProperty({
     path: irlcg.isBonus,
-    datatype: Boolean.targetClass,
+    datatype: xsd.boolean,
     maxCount: 1,
     description:
       'Flag for an Optional extra action beyond required actions for topic.',
@@ -167,7 +166,7 @@ export class ActionOption extends Thing {
 
   @literalProperty({
     path: irlcg.isCustom,
-    datatype: Boolean.targetClass,
+    datatype: xsd.boolean,
     maxCount: 1,
     description: 'User-created vs system template for an action under a topic.',
   })

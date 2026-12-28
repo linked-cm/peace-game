@@ -55,7 +55,8 @@ export class Action extends Thing {
 
   @objectProperty({
     path: irlcg.hasInstance,
-    shape: Action,
+    // By name: the class does not exist yet while its own decorators run.
+    shape: ['@linked.cm/peace-game', 'Action'],
   })
   get actionInstances(): ShapeSet<Action> {
     return undefined as any;

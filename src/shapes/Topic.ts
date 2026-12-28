@@ -49,7 +49,8 @@ export class Topic extends Thing {
 
   @objectProperty({
     path: irlcg.hasInstance,
-    shape: Topic,
+    // By name: the class does not exist yet while its own decorators run.
+    shape: ['@linked.cm/peace-game', 'Topic'],
   })
   get topicInstances(): ShapeSet<Topic> {
     return undefined as any;
