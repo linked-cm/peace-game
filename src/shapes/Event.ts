@@ -5,7 +5,6 @@ import { literalProperty, objectProperty } from '@_linked/core/shapes/SHACL';
 import * as xsd from '@_linked/xsd/ontologies/xsd';
 import { ImageObject } from '@_linked/schema/shapes/ImageObject';
 import { Organization } from '@_linked/schema/shapes/Organization';
-import { Boolean } from '@_linked/xsd/shapes/Boolean';
 import { ShapeSet } from '@_linked/core/collections/ShapeSet';
 import { Event as SchemaEvent } from '@_linked/schema/shapes/Event';
 import { Server } from '@_linked/server-utils/utils/Server';
@@ -71,7 +70,7 @@ export class Event extends SchemaEvent {
 
   @literalProperty({
     path: irlcg.showPeacegameLogo,
-    datatype: Boolean.targetClass,
+    datatype: xsd.boolean,
     required: false,
     maxCount: 1,
   })
@@ -81,7 +80,7 @@ export class Event extends SchemaEvent {
 
   @literalProperty({
     path: irlcg.attendanceInPerson,
-    datatype: Boolean.targetClass,
+    datatype: xsd.boolean,
     required: false,
     maxCount: 1,
   })
@@ -91,7 +90,7 @@ export class Event extends SchemaEvent {
 
   @literalProperty({
     path: irlcg.attendanceHome,
-    datatype: Boolean.targetClass,
+    datatype: xsd.boolean,
     required: false,
     maxCount: 1,
   })
@@ -101,7 +100,7 @@ export class Event extends SchemaEvent {
 
   @literalProperty({
     path: irlcg.isEventMode,
-    datatype: Boolean.targetClass,
+    datatype: xsd.boolean,
     required: false,
     maxCount: 1,
     description:
@@ -113,7 +112,7 @@ export class Event extends SchemaEvent {
 
   @literalProperty({
     path: irlcg.allowTeamSelection,
-    datatype: Boolean.targetClass,
+    datatype: xsd.boolean,
     required: false,
     maxCount: 1,
     description:
@@ -125,7 +124,7 @@ export class Event extends SchemaEvent {
 
   @literalProperty({
     path: irlcg.pinned,
-    datatype: Boolean.targetClass,
+    datatype: xsd.boolean,
     required: false,
     maxCount: 1,
     description: 'Pins this event to the top of quick-event lists.',
@@ -136,7 +135,7 @@ export class Event extends SchemaEvent {
 
   @literalProperty({
     path: irlcg.purpleTheme,
-    datatype: Boolean.targetClass,
+    datatype: xsd.boolean,
     required: false,
     maxCount: 1,
     description: 'Uses the purple featured-event card theme.',

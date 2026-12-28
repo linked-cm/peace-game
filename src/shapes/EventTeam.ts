@@ -7,7 +7,6 @@ import * as xsd from '@_linked/xsd/ontologies/xsd';
 import { Server } from '@_linked/server-utils/utils/Server';
 import { QResult } from '@_linked/core/queries/SelectQuery';
 import { ImageObject } from '@_linked/schema/shapes/ImageObject';
-import { Boolean } from '@_linked/xsd/shapes/Boolean';
 import { ShapeSet } from '@_linked/core/collections/ShapeSet';
 
 @linkedShape({
@@ -58,7 +57,7 @@ export class EventTeam extends Team {
 
   @literalProperty({
     path: irlcg.showPeacegameLogo,
-    datatype: Boolean.targetClass,
+    datatype: xsd.boolean,
     required: false,
     maxCount: 1,
   })
@@ -68,7 +67,7 @@ export class EventTeam extends Team {
 
   @literalProperty({
     path: irlcg.attendanceInPerson,
-    datatype: Boolean.targetClass,
+    datatype: xsd.boolean,
     required: false,
     maxCount: 1,
   })
@@ -78,7 +77,7 @@ export class EventTeam extends Team {
 
   @literalProperty({
     path: irlcg.attendanceHome,
-    datatype: Boolean.targetClass,
+    datatype: xsd.boolean,
     required: false,
     maxCount: 1,
   })
