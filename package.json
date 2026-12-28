@@ -64,7 +64,7 @@
   },
   "dependencies": {
     "@_linked/auth": "^4.1.0",
-    "@_linked/core": "^3.0.0",
+    "@_linked/core": "^5.0.0",
     "@_linked/primitives": "^2.0.0",
     "@_linked/react": "^3.0.0",
     "@_linked/schema": "^2.0.0",
